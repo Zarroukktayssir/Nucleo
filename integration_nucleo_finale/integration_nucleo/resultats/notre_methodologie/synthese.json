@@ -1,0 +1,37 @@
+{
+ "exploration": {
+  "n_cas": 569,
+  "n_variables": 30,
+  "manquantes": 0,
+  "benins": 357,
+  "malins": 212,
+  "part_benins": 62.741652021089635,
+  "rapport_echelles": 6147398.843930636,
+  "meilleures_separatrices": [
+   "points_concaves_pire",
+   "perimetre_pire",
+   "points_concaves_moy",
+   "rayon_pire",
+   "perimetre_moy",
+   "rayon_moy"
+  ]
+ },
+ "choix_neurones": {
+  "taguchi": 20,
+  "validation_croisee_global": 18,
+  "validation_croisee_par_essai": {
+   "10": 2,
+   "11": 4,
+   "12": 2,
+   "13": 3,
+   "14": 6,
+   "15": 2,
+   "16": 2,
+   "17": 1,
+   "18": 3,
+   "19": 4,
+   "20": 1
+  }
+ },
+ "duree_s": 19
+}

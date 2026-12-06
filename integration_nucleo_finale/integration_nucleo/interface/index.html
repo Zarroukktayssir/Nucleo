@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nucleo · IANN reproduit (Rahman et al., 2021)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%223%22 y=%223%22 width=%2226%22 height=%2226%22 rx=%228%22 fill=%22%230e7490%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.4%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Noto+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Clinical palette: --hema = primary, --eosin = malignant, --benin = benign (names kept for the JS) */
+:root{
+  --bg:#f4f8fa; --surface:#ffffff; --lift:#e9f1f4; --line:#d3e0e6;
+  --ink:#0f2530; --soft:#334e5c; --mute:#56707d;
+  --hema:#0e7490; --on-hema:#ffffff; --eosin:#b91c1c; --benin:#047857; --warn:#a16207;
+  --hema-t:rgba(14,116,144,.09); --eosin-t:rgba(185,28,28,.08); --benin-t:rgba(4,120,87,.09);
+  --shadow:0 1px 2px rgba(15,37,48,.05),0 4px 16px rgba(15,37,48,.05);
+  --f-display:'Figtree','Segoe UI',system-ui,sans-serif;
+  --f-body:'Noto Sans','Segoe UI',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --maxw:1180px; --r:14px; --nav-h:0px;
+}
+[data-theme="dark"]{
+  --bg:#0b1a21; --surface:#11252e; --lift:#183340; --line:#24485a;
+  --ink:#e6f1f5; --soft:#b5ccd6; --mute:#8fabb8;
+  --hema:#38bdd8; --on-hema:#04222b; --eosin:#f87171; --benin:#34d399; --warn:#fbbf24;
+  --hema-t:rgba(56,189,216,.13); --eosin-t:rgba(248,113,113,.13); --benin-t:rgba(52,211,153,.12);
+  --shadow:0 4px 16px rgba(0,0,0,.3); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;margin:0;font-weight:700}
+h2{font-size:clamp(1.35rem,2.4vw,1.85rem)} h3{font-size:1.1rem}
+p{margin:.4rem 0}
+a{color:var(--hema)}
+:focus-visible{outline:3px solid var(--hema);outline-offset:2px}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 1.25rem}
+.mono{font-family:var(--f-mono)}
+.small{font-size:.88rem;color:var(--mute)}
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--hema);margin:0 0 .4rem}
+
+/* En-tête */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:1rem;height:64px}
+.brand{display:flex;align-items:center;gap:.55rem;font:800 1.2rem var(--f-display);color:var(--ink);text-decoration:none}
+.brand svg{width:30px;height:30px}
+.tabs{display:flex;gap:.25rem;margin-left:auto}
+.tab{display:inline-flex;align-items:center;gap:.45rem;border:0;background:none;color:var(--soft);font:600 .94rem var(--f-display);padding:.55rem .9rem;min-height:44px;border-radius:10px;cursor:pointer;text-decoration:none;transition:background .15s,color .15s}
+.tab:hover{background:var(--lift);color:var(--ink)}
+.tab .ct{display:none}
+.tab[aria-selected="true"]{background:var(--hema-t);color:var(--hema)}
+.icon-btn{display:inline-grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:44px;height:44px;border-radius:10px;cursor:pointer}
+.icon-btn:hover{border-color:var(--hema)}
+.etat{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:500;padding:.3rem .65rem;border-radius:999px;background:var(--lift);color:var(--mute);white-space:nowrap}
+.etat::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.etat.ok{background:var(--benin-t);color:var(--benin)} .etat.ko{background:var(--eosin-t);color:var(--eosin)}
+
+main{padding:1.6rem 0 3rem}
+.panel[hidden]{display:none}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.intro p{max-width:66ch;color:var(--soft)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.25rem;box-shadow:var(--shadow);min-width:0}
+#p-modele .card{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media (min-width:901px){#resultat{position:sticky;top:80px}}
+@media (max-width:900px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)} .etat{display:none}}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .94rem var(--f-display);padding:.6rem 1rem;min-height:44px;border-radius:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--hema);background:var(--hema-t)}
+.btn.primary{background:var(--hema);border-color:var(--hema);color:var(--on-hema);font-size:1rem;padding:.7rem 1.3rem}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn .pt{width:10px;height:10px;border-radius:50%}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.step{display:flex;align-items:center;gap:.6rem;margin:0 0 .8rem;font-family:var(--f-display)}
+.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--hema);color:var(--on-hema);font:700 .85rem var(--f-display)}
+
+/* Saisie */
+.seg{display:flex;background:var(--lift);border-radius:10px;padding:.2rem;margin:.3rem 0 .9rem}
+.seg button{flex:1;border:0;background:none;color:var(--soft);font:600 .88rem var(--f-display);padding:.45rem .3rem;min-height:40px;border-radius:8px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--surface);color:var(--hema);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem .9rem}
+@media (max-width:520px){.champs{grid-template-columns:minmax(0,1fr)}}
+.champ label{display:block;font-size:.86rem;font-weight:500;color:var(--soft);margin-bottom:.2rem}
+.champ input{width:100%;min-height:44px;font:500 1rem var(--f-mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem}
+.champ input:focus{outline:3px solid var(--hema-t);border-color:var(--hema)}
+.champ input.hors{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--bg))}
+.champ .pl{font:400 .74rem var(--f-mono);color:var(--mute)}
+.source{margin:.8rem 0 0;padding:.6rem .8rem;border-radius:10px;background:var(--lift);font-size:.88rem;color:var(--soft)}
+.actions{margin-top:1rem}
+.seg[hidden],[hidden]{display:none!important}
+.image-zone{margin-top:.8rem;padding:1.25rem;border:1px dashed color-mix(in srgb,var(--hema) 48%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--hema) 7%,var(--surface))}
+.image-heading{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.image-heading h3{font-size:1.08rem}
+.image-step{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--hema);color:var(--on-hema);font:700 1rem var(--f-display);flex:none}
+.image-picker-row{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap;margin-left:2.3rem}
+.image-file{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);border:0}
+.image-picker-row:focus-within .file-picker{outline:3px solid var(--hema);outline-offset:3px}
+.file-picker{display:inline-flex;align-items:center;gap:.7rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .98rem var(--f-display);padding:.7rem 1rem;min-height:52px;border-radius:12px;cursor:pointer}
+.file-picker:hover{border-color:var(--hema);background:var(--hema-t)}
+.file-picker .ico{width:20px;height:20px}
+.image-format{font-weight:600;color:var(--mute)}
+.image-help{margin:1rem 0;color:var(--mute);line-height:1.6}
+.image-zone .btn{min-width:230px}
+.image-zone .btn:disabled{background:color-mix(in srgb,var(--hema) 55%,var(--line));border-color:transparent;color:#fff;opacity:1;cursor:not-allowed}
+.image-status{margin:.7rem 0 0;color:var(--benin);font-size:.9rem}
+.image-status.error{color:var(--eosin)}
+.image-preview{display:block;max-width:100%;max-height:300px;margin:.8rem 0;border-radius:10px}
+@media (max-width:520px){.image-picker-row{margin-left:0}.image-zone .btn{width:100%}}
+.cam-image{display:block;width:100%;max-height:520px;object-fit:contain;margin:.8rem auto;border-radius:10px;border:1px solid var(--line)}
+
+/* Résultat */
+.vide{color:var(--mute);text-align:center;padding:2.5rem 1rem}
+.vide svg{width:40px;height:40px;stroke-width:1.5;color:var(--line);display:block;margin:0 auto .6rem}
+.verdict{display:flex;align-items:center;gap:.9rem;margin:.2rem 0 1rem;padding:1rem;border-radius:12px;background:var(--benin-t);border:1px solid color-mix(in srgb,var(--benin) 30%,transparent)}
+.verdict.malin{background:var(--eosin-t);border-color:color-mix(in srgb,var(--eosin) 30%,transparent)}
+.verdict .rond{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;flex:none;color:var(--surface)}
+.verdict .rond svg{width:28px;height:28px}
+.verdict h3{font-size:1.4rem}
+.verdict .small{color:var(--soft)}
+.jauge{position:relative;height:12px;border-radius:999px;background:linear-gradient(90deg,var(--benin),var(--line) 50%,var(--eosin));margin:.4rem 0 .2rem}
+.jauge i{position:absolute;top:-6px;width:6px;height:24px;border-radius:3px;background:var(--ink);border:2px solid var(--surface);transform:translateX(-50%);transition:left .4s ease-out}
+.jauge-l{display:flex;justify-content:space-between;font-size:.76rem;color:var(--mute)}
+@media (max-width:520px){.jauge-l span:nth-child(2){display:none}}
+.realite{margin:.9rem 0 0;padding:.6rem .8rem;border-radius:10px;font-size:.92rem}
+.realite.bon{background:var(--benin-t)} .realite.faux{background:var(--eosin-t)}
+.alerte{display:flex;gap:.5rem;align-items:flex-start;margin:.7rem 0 0;padding:.6rem .8rem;border-radius:10px;background:color-mix(in srgb,var(--warn) 12%,transparent);color:var(--ink);font-size:.88rem}
+.alerte .ico{color:var(--warn);margin-top:.15rem}
+.avert{display:flex;gap:.6rem;align-items:flex-start;max-width:760px;margin:1.2rem auto 0;padding:.75rem 1rem;border-radius:10px;border-left:4px solid var(--hema);background:var(--surface);font-size:.88rem;color:var(--soft)}
+.avert .ico{color:var(--hema);margin-top:.15rem}
+
+/* Explications */
+.expl{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:1rem}
+.barres{display:grid;gap:.4rem;margin:.6rem 0}
+.barre{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 4.2rem;gap:.5rem;align-items:center;font-size:.85rem}
+.barre .nom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--soft)}
+.barre .axe{position:relative;height:14px;background:var(--lift);border-radius:4px}
+.barre .axe::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--mute)}
+.barre .axe span{position:absolute;top:0;bottom:0;border-radius:3px}
+.barre .v{font-family:var(--f-mono);text-align:right;font-size:.8rem}
+@media (max-width:520px){.barre{grid-template-columns:minmax(0,1fr) 3.6rem;row-gap:.15rem}.barre .nom{grid-column:1/-1;white-space:normal}}
+.legende{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mute)}
+.note{font-size:.85rem;color:var(--mute);margin:.5rem 0 0}
+.charge{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:r .8s linear infinite;vertical-align:-2px}
+@keyframes r{to{transform:rotate(360deg)}}
+
+/* Le modèle */
+.chiffre{font:800 2.1rem var(--f-display);line-height:1;color:var(--hema)}
+.chiffre small{font:500 .95rem var(--f-body);color:var(--mute)}
+.compar{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.6rem;font-size:.88rem}
+.compar span b{font-family:var(--f-mono)}
+.archi{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;margin:.6rem 0}
+.couche{border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem;text-align:center;background:var(--bg)}
+.couche b{display:block;font:800 1.4rem var(--f-display);color:var(--hema)}
+.fleche{color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:.5rem .55rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--soft);background:var(--lift)}
+td.n,th.n{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+.tag{display:inline-block;font:500 .7rem var(--f-mono);padding:.08rem .4rem;border-radius:6px;margin-left:.3rem;vertical-align:1px}
+.tag.a{background:var(--hema-t);color:var(--hema)} .tag.m{background:var(--benin-t);color:var(--benin)} .tag.c{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (max-width:900px){.figs{grid-template-columns:minmax(0,1fr)}}
+.figs figure.large{grid-column:1/-1}
+.etape{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;margin-bottom:1rem}
+@media (max-width:520px){.etape{grid-template-columns:minmax(0,1fr);gap:.3rem}}
+.etape .num{font:800 1.8rem var(--f-display);color:var(--hema);line-height:1}
+.etape .lot{font-size:.74rem;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.etape .res{margin:.5rem 0 0;padding:.7rem .9rem;border-radius:10px;background:var(--hema-t);overflow-x:auto}
+.hl td{font-weight:600}
+.barre .axe.simple::after{display:none}
+.figs figure{margin:0;background:#fff;border-radius:12px;padding:.5rem;border:1px solid var(--line)}
+.figs img{width:100%;height:auto;display:block}
+.figs figcaption{font-size:.8rem;color:#555;padding:.3rem .2rem 0}
+details{border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem;background:var(--surface);margin:.6rem 0;overflow-x:auto}
+summary{cursor:pointer;font-weight:600;min-height:32px;display:list-item}
+.sec{margin-top:1.4rem}
+ul.ecarts{padding-left:1.1rem;margin:.4rem 0} ul.ecarts li{margin:.35rem 0}
+
+/* Le projet */
+.names{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0}
+.names div{padding:.35rem .75rem;border-radius:999px;background:var(--lift);font-weight:500}
+ol.etapes{padding-left:1.2rem} ol.etapes li{margin:.3rem 0}
+footer{border-top:1px solid var(--line);padding:1.4rem 0;color:var(--mute);font-size:.84rem}
+.err{background:var(--eosin-t);border:1px solid var(--eosin);border-radius:12px;padding:.8rem 1rem;margin-bottom:1rem}
+.err code{font-family:var(--f-mono);background:var(--surface);padding:.1rem .35rem;border-radius:6px}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 1rem);transform:translateX(-50%);z-index:30;max-width:min(92vw,520px);padding:.75rem 1rem;border-radius:10px;background:var(--ink);color:var(--surface);font-size:.92rem;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+/* Mobile : barre d'onglets en bas, bouton « Prédire » toujours visible */
+@media (max-width:760px){
+  :root{--nav-h:64px}
+  header{backdrop-filter:none;background:var(--surface)}
+  .top{height:56px}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;background:var(--surface);border-top:1px solid var(--line);padding:.3rem .4rem calc(.3rem + env(safe-area-inset-bottom))}
+  .tab{flex-direction:column;gap:.15rem;font-size:.74rem;padding:.3rem .2rem;min-height:52px}
+  .tab .ico{width:22px;height:22px}
+  .tab .lg{display:none} .tab .ct{display:inline}
+  .tab:hover{background:none}
+  #theme{margin-left:auto}
+  main{padding:1.1rem 0 calc(var(--nav-h) + 2rem)}
+  footer{padding-bottom:calc(var(--nav-h) + 1.4rem)}
+  .wrap{padding:0 1rem}
+  .card{padding:1rem}
+  #b-benin,#b-malin,#b-hasard{flex:1 1 auto}
+  .actions{position:sticky;bottom:calc(var(--nav-h) + .5rem);z-index:5;margin:1rem -.25rem 0;padding:.25rem;border-radius:12px;background:var(--surface)}
+  .actions .btn{width:100%;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  #resultat{scroll-margin-top:68px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#" aria-label="Nucleo">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="var(--hema)"/><circle cx="16" cy="16" r="7" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="14" cy="15" r="2.6" fill="#fff"/></svg>
+      <span>Nucleo</span>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" id="t-predire" aria-controls="p-predire" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Prédire</button>
+      <button class="tab" role="tab" id="t-modele" aria-controls="p-modele" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="lg">Méthode des auteurs</span><span class="ct">Article</span></button>
+      <button class="tab" role="tab" id="t-notre" aria-controls="p-notre" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg><span class="lg">Notre méthodologie</span><span class="ct">Méthode</span></button>
+      <a class="tab" href="/deux-modes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="lg">Médecin / Patiente</span><span class="ct">Patiente</span></a>
+      <a class="tab" href="/lime-qualite"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="lg">Contrôle LIME</span><span class="ct">LIME</span></a>
+      <button class="tab" role="tab" id="t-projet" aria-controls="p-projet" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span class="lg">Le projet</span><span class="ct">Projet</span></button>
+    </nav>
+    <span class="etat" id="etat" title="État du serveur Python">connexion…</span>
+    <button class="icon-btn" id="theme" type="button" aria-label="Changer de thème"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="erreur-serveur" class="err" hidden>
+    <b>Le serveur Python ne répond pas.</b> Dans un terminal, à la racine du projet, lancez
+    <code>python -m nucleo.api</code> puis ouvrez <code>http://127.0.0.1:5000</code>.
+    Aucune prédiction n'est calculée dans le navigateur : sans serveur, l'application n'affiche rien.
+  </div>
+
+  <!-- =================== PRÉDIRE =================== -->
+  <section class="panel" id="p-predire" role="tabpanel" aria-labelledby="t-predire">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Réseau IANN reproduit · 30 mesures → 15 neurones → 2 classes</p>
+        <h2>Classer un noyau cellulaire, puis comprendre pourquoi</h2>
+        <p>Choisissez un cas réel ou saisissez vos valeurs. Le réseau de l'article, réentraîné en Python, calcule la prédiction ; SHAP et LIME expliquent ce résultat.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <!-- Saisie -->
+      <div class="card">
+        <p class="step"><b>1</b><strong>Partir d'un cas</strong></p>
+        <div class="seg" role="tablist" aria-label="Mode d'entrée" id="mode-entree">
+          <button type="button" role="tab" data-mode="mesures" aria-selected="true">30 mesures</button>
+          <button type="button" role="tab" data-mode="image" aria-selected="false">Image de cellule</button>
+        </div>
+        <div id="entree-mesures">
+        <div class="row">
+          <button class="btn" id="b-benin"><span class="pt" style="background:var(--benin)"></span>Exemple bénin</button>
+          <button class="btn" id="b-malin"><span class="pt" style="background:var(--eosin)"></span>Exemple malin</button>
+          <button class="btn" id="b-hasard"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/></svg>Cas au hasard</button>
+        </div>
+        <p class="source" id="source">Les exemples viennent des 170 cas de test que le réseau n'a jamais vus pendant l'entraînement.</p>
+
+        <p class="step" style="margin-top:1.2rem"><b>2</b><strong>Vérifier ou modifier les 30 mesures</strong></p>
+        <div class="seg" role="tablist" aria-label="Groupe de mesures">
+          <button role="tab" data-g="0" aria-selected="true">Moyenne</button>
+          <button role="tab" data-g="1" aria-selected="false">Erreur standard</button>
+          <button role="tab" data-g="2" aria-selected="false">Pire valeur</button>
+        </div>
+        <form id="form" autocomplete="off" novalidate>
+          <div class="champs" id="champs"></div>
+          <p class="note">Sous chaque champ : plage observée dans les 399 cas d'entraînement. Une valeur en dehors est signalée, pas refusée.</p>
+          <div class="row actions">
+            <button class="btn primary" id="b-predire" type="submit">Prédire et expliquer</button>
+          </div>
+        </form>
+        </div>
+        <div id="entree-image" class="image-zone" hidden>
+          <div class="image-heading"><span class="image-step">2</span><h3>Ajouter une image de cellule</h3></div>
+          <div class="image-picker-row">
+            <label class="file-picker" for="image-input"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Parcourir les images</label>
+            <input id="image-input" class="image-file" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Parcourir les images">
+            <span class="image-format">PNG, JPG ou WEBP · 10 Mo max</span>
+          </div>
+          <p class="image-help">Choisissez une image de cellule ou un patch similaire aux exemples d’entraînement. Les fichiers PNG, JPG et WEBP jusqu’à 10 Mo sont acceptés. Les grands scanners entiers ne sont pas pris en charge.</p>
+          <img id="image-preview" class="image-preview" alt="Aperçu de l’image de cellule sélectionnée" hidden>
+          <button class="btn primary" id="b-predire-image" type="button" disabled>Classer cette image</button>
+          <p id="image-status" class="image-status" aria-live="polite">Modèle d’image prêt.</p>
+        </div>
+      </div>
+
+      <!-- Résultat -->
+      <div class="card" id="resultat" aria-live="polite">
+        <p class="step"><b>3</b><strong>Résultat du réseau</strong></p>
+        <div class="vide" id="vide"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Choisissez un cas puis cliquez sur « Prédire et expliquer ».</div>
+        <div id="sortie" hidden>
+          <div class="verdict" id="v-bloc">
+            <div class="rond" id="v-rond"></div>
+            <div><h3 id="v-titre"></h3><p class="small" id="v-sous"></p></div>
+          </div>
+          <div class="jauge"><i id="v-curseur"></i></div>
+          <div class="jauge-l"><span>0 % · normal</span><span>probabilité « cancéreux »</span><span>100 %</span></div>
+          <div id="v-realite"></div>
+          <div id="v-alerte"></div>
+
+          <div class="expl">
+            <div class="row" style="justify-content:space-between">
+              <strong>Pourquoi ce résultat ?</strong>
+              <div class="seg" role="tablist" aria-label="Méthode d'explication" style="margin:0;min-width:200px">
+                <button role="tab" data-m="shap" aria-selected="true">SHAP</button>
+                <button role="tab" data-m="lime" aria-selected="false">LIME</button>
+              </div>
+            </div>
+            <div id="expl-corps"></div>
+          </div>
+        </div>
+        <div id="sortie-image" hidden>
+          <div class="verdict" id="image-v-bloc"><div class="rond" id="image-v-rond"></div><div><h3 id="image-v-titre"></h3><p class="small" id="image-v-sous"></p></div></div>
+          <h3>Grad-CAM : zones activées pour la classe prédite</h3>
+          <img id="image-cam" class="cam-image" alt="Superposition Grad-CAM du modèle sur le patch">
+          <p class="note">La zone colorée indique l'activation du réseau pour cette prédiction. La carte est grossière et ne prouve pas un raisonnement médical.</p>
+          <p class="alerte">Résultat de recherche sur un patch de cellule uniquement ; ce n'est pas un diagnostic médical et cela ne classe pas une lame entière.</p>
+        </div>
+      </div>
+    </div>
+    <p class="avert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span><b>Aide à la décision, pas un diagnostic.</b> Outil pédagogique de reproduction d'un article : le résultat doit toujours être confronté à l'examen cytologique et au jugement clinique.</span></p>
+  </section>
+
+  <!-- =================== LE MODÈLE =================== -->
+  <section class="panel" id="p-modele" role="tabpanel" aria-labelledby="t-modele" hidden>
+    <div class="intro"><div>
+      <p class="eyebrow">Reproduction · Rahman et al. (2021), PeerJ Comput. Sci. 7:e344</p>
+      <h2>Le modèle de l'article, reproduit pas à pas</h2>
+      <p>Même jeu de données, même réseau, même protocole. Les chiffres ci-dessous sont lus dans les fichiers produits par <span class="mono">python -m nucleo.reproduction</span>.</p>
+    </div></div>
+
+    <div class="card" style="margin-bottom:1rem">
+      <h3>Le trajet suivi par les auteurs, refait étape par étape</h3>
+      <ol class="etapes" id="trajet-auteurs"></ol>
+    </div>
+    <div class="grid3" id="chiffres"></div>
+
+    <div class="card sec">
+      <h3>Architecture et réglages</h3>
+      <div class="archi">
+        <div class="couche"><b>30</b>entrées<br><span class="small">mapminmax [−1, 1]</span></div><span class="fleche">→</span>
+        <div class="couche"><b>15</b>neurones cachés<br><span class="small">tansig</span></div><span class="fleche">→</span>
+        <div class="couche"><b>2</b>sorties<br><span class="small">softmax</span></div>
+      </div>
+      <p class="small" style="text-align:center">Sources : <span class="tag a">article</span> écrit dans l'article · <span class="tag m">MATLAB</span> réglage par défaut de <span class="mono">patternnet</span> (MATLAB R2017b, l'outil de l'article) · <span class="tag c">choix</span> l'article ne tranche pas</p>
+      <table id="reglages"></table>
+    </div>
+
+    <div class="card sec">
+      <h3>Nos résultats face à ceux de l'article</h3>
+      <table id="compar"></table>
+      <h3 style="margin-top:1.2rem">Ce qui diffère, et pourquoi</h3>
+      <ul class="ecarts" id="ecarts"></ul>
+    </div>
+
+    <div class="card sec">
+      <h3>Tableau 5 : l'IANN face à 20 autres classifieurs</h3>
+      <p class="small">Les 20 modèles de l'outil « Classification Learner » de MATLAB cités par l'article, traduits en scikit-learn avec les réglages des préréglages MATLAB, et évalués sur les <b>mêmes 30 découpages</b> (170 cas de test) que l'IANN.</p>
+      <div class="figs"><figure class="large"><img id="fig-t5" alt="Tableau 5 : exactitude des 21 modèles, article et reproduction" loading="lazy"><figcaption>Losange : chiffre de l'article. Point et barre : notre moyenne ± écart-type sur 30 essais. Ligne pointillée : un modèle qui répondrait toujours « bénin » (62,7 %).</figcaption></figure></div>
+      <details><summary>Tableau 5 détaillé</summary><div style="overflow:auto"><table id="t5"></table></div></details>
+      <ul class="ecarts" id="ecarts-t5"></ul>
+    </div>
+
+    <div class="card sec">
+      <h3>Tableau 6 : autres travaux cités par l'article</h3>
+      <p class="small">Ces méthodes viennent d'autres articles, avec leurs propres protocoles : on ne peut pas les relancer ici. Chiffres recopiés de l'article, à titre indicatif.</p>
+      <table id="t6"></table>
+    </div>
+
+    <div class="card sec">
+      <h3>Figures de la reproduction</h3>
+      <div class="figs" id="figs"></div>
+    </div>
+
+    <div class="card sec">
+      <h3>Quelles mesures pèsent le plus ? (SHAP sur les 170 cas de test)</h3>
+      <p class="small">Moyenne de la valeur absolue des contributions SHAP à la probabilité « cancéreux ».</p>
+      <div class="barres" id="shap-global"></div>
+    </div>
+
+    <div class="sec">
+      <details><summary>Tableau 3 : les 30 essais</summary><div style="overflow:auto"><table id="t3"></table></div></details>
+      <details><summary>Tableau 2 : nombre de neurones × découpage (moyenne de 30 essais par case)</summary><div style="overflow:auto"><table id="t2"></table></div></details>
+      <details><summary>Tableau 7 : validation croisée à 10 plis</summary><table id="t7"></table></details>
+    </div>
+  </section>
+
+  <!-- =================== NOTRE MÉTHODOLOGIE =================== -->
+  <section class="panel" id="p-notre" role="tabpanel" aria-labelledby="t-notre" hidden>
+    <div class="intro"><div>
+      <p class="eyebrow">Présentation · partie 06 « Sept étapes, quatre lots »</p>
+      <h2>Notre méthodologie, appliquée aux mêmes données</h2>
+      <p>Les sept étapes annoncées lors de la première validation. Tous les modèles sont évalués sur les mêmes 30 découpages que la reproduction ; les 170 cas de test ne servent jamais à choisir un réglage.</p>
+    </div></div>
+    <div id="notre-etapes"></div>
+  </section>
+
+  <!-- =================== LE PROJET =================== -->
+  <section class="panel" id="p-projet" role="tabpanel" aria-labelledby="t-projet" hidden>
+    <div class="intro"><div>
+      <p class="eyebrow">ESPRIT · Machine Learning avancé</p>
+      <h2>Reproduire un réseau de neurones pour le cancer du sein</h2>
+    </div></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Problématique</h3>
+        <p>Distinguer une tumeur bénigne d'une tumeur maligne à partir de mesures de noyaux cellulaires, prélevés par ponction à l'aiguille fine (jeu WDBC : 569 patientes, 30 mesures).</p>
+        <h3 class="sec">L'article</h3>
+        <p>Rahman et al. (2021) proposent l'IANN : un réseau à une couche cachée dont le nombre de neurones (15) est choisi par la méthode de Taguchi. Ils annoncent 98,8 % d'exactitude sur le test.</p>
+        <h3 class="sec">Notre démarche</h3>
+        <ol class="etapes">
+          <li>Lire l'article et fixer chaque réglage, avec sa source.</li>
+          <li>Recoder <span class="mono">patternnet</span> de MATLAB en Python (numpy).</li>
+          <li>Rejouer les expériences : 30 essais, tableau 2, validation croisée.</li>
+          <li>Servir le réseau dans cette application, par un serveur Flask.</li>
+          <li>Expliquer chaque prédiction avec SHAP et LIME, sans toucher au modèle.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Équipe</h3>
+        <p class="small" style="margin-top:.6rem">Réalisé par</p>
+        <div class="names"><div>Fayez Frikha</div><div>Nadine Zairi</div><div>Mohamed Salim Sassi</div><div>Tayssir Zarrouk</div><div>Selim Sghaier</div><div>Salma Talbi</div></div>
+        <p class="small" style="margin-top:.8rem">Encadré par</p>
+        <div class="names"><div>Fares Hasni</div></div>
+        <h3 class="sec">SHAP et LIME en une phrase</h3>
+        <p><b>SHAP</b> répartit l'écart entre la prédiction du cas et la prédiction moyenne entre les 30 mesures ; les contributions s'additionnent exactement.</p>
+        <p><b>LIME</b> perturbe le cas 5 000 fois, observe le réseau et ajuste un petit modèle linéaire local ; son R² dit à quel point ce résumé est fidèle.</p>
+        <p class="small" id="libs"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  Référence : Rahman M.A., Muniyandi R.C., Albashish D., Rahman M.M., Usman O.L. (2021). <cite>Artificial neural network with Taguchi method for robust classification model to improve classification accuracy of breast cancer</cite>. PeerJ Computer Science 7:e344. <a href="https://doi.org/10.7717/peerj-cs.344">doi:10.7717/peerj-cs.344</a>. Données : WDBC, UCI Machine Learning Repository. © 2026 Nucleo · ESPRIT
+</div></footer>
+<div class="toast" id="toast" role="alert" hidden></div>
+
+<script>
+"use strict";
+const API = location.protocol === "file:" ? "http://127.0.0.1:5000" : "";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const nf = (v, d = 1) => Number(v).toLocaleString("fr-FR", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = (v, d = 1) => nf(100 * v, d) + " %";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let INFO = null, groupe = 0, methode = "shap", realite = null, derniereSaisie = null, explCache = {};
+
+async function api(chemin, corps) {
+  const r = await fetch(API + chemin, corps ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(corps)} : {});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.erreur || ("Erreur " + r.status));
+  return d;
+}
+
+async function apiImage(fichier) {
+  const form = new FormData(); form.append("image", fichier);
+  const r = await fetch(API + "/api/predire_image", {method: "POST", body: form});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.erreur || ("Erreur " + r.status));
+  return d;
+}
+
+let imageChoisie = null, imageUrl = null, imageModelReady = false;
+function choisirMode(mode) {
+  $$("#mode-entree [data-mode]").forEach(b => b.setAttribute("aria-selected", b.dataset.mode === mode));
+  $("#entree-mesures").hidden = mode !== "mesures";
+  $("#entree-image").hidden = mode !== "image";
+  $("#sortie").hidden = true; $("#sortie-image").hidden = true; $("#vide").hidden = false;
+  $("#vide").innerHTML = mode === "image" ? "Importez un patch puis cliquez sur « Analyser l'image »." : "Choisissez un cas puis cliquez sur « Prédire et expliquer ».";
+}
+$$("#mode-entree [data-mode]").forEach(b => b.onclick = () => choisirMode(b.dataset.mode));
+$("#image-input").addEventListener("change", () => {
+  const f = $("#image-input").files[0]; imageChoisie = null;
+  if (imageUrl) URL.revokeObjectURL(imageUrl); imageUrl = null;
+  $("#image-preview").hidden = true; $("#b-predire-image").disabled = true;
+  if (!f) { $("#image-status").textContent = ""; return; }
+  if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 10 * 1024 * 1024) {
+    $("#image-status").textContent = "Format invalide ou fichier supérieur à 10 Mo."; return;
+  }
+  imageChoisie = f; imageUrl = URL.createObjectURL(f);
+  $("#image-preview").src = imageUrl; $("#image-preview").hidden = false;
+  $("#image-status").textContent = `${f.name} · ${(f.size / 1024 / 1024).toFixed(2)} Mo`;
+  $("#b-predire-image").disabled = !imageModelReady;
+});
+$("#b-predire-image").onclick = async () => {
+  if (!imageChoisie) return;
+  const b = $("#b-predire-image"); b.disabled = true; b.textContent = "Analyse en cours…";
+  try {
+    const r = await apiImage(imageChoisie), malin = r.label === "malignant";
+    $("#vide").hidden = true; $("#sortie").hidden = true; $("#sortie-image").hidden = false;
+    $("#image-v-bloc").classList.toggle("malin", malin);
+    $("#image-v-rond").style.background = malin ? "var(--eosin)" : "var(--benin)";
+    $("#image-v-rond").textContent = malin ? "!" : "✓";
+    $("#image-v-titre").textContent = malin ? "Prédiction : malin" : "Prédiction : bénin";
+    $("#image-v-sous").textContent = `Probabilité malin : ${pct(r.probability_malignant)} · bénin : ${pct(r.probability_benign)}`;
+    $("#image-cam").src = r.gradcam_overlay;
+    $("#image-status").textContent = "Analyse terminée.";
+    if (matchMedia("(max-width:900px)").matches) $("#resultat").scrollIntoView({behavior:"smooth", block:"start"});
+  } catch (e) { erreur(e); }
+  finally { b.disabled = !imageChoisie || !imageModelReady; b.textContent = "Classer cette image"; }
+};
+
+/* ---------- thème et onglets ---------- */
+const themeSauve = (() => { try { return localStorage.getItem("nucleo-theme"); } catch (e) { return null; } })();
+document.documentElement.dataset.theme = themeSauve || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+$("#theme").onclick = () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem("nucleo-theme", t); } catch (e) {}
+};
+function ouvrir(id) {
+  $$(".tab[role=tab]").forEach(b => b.setAttribute("aria-selected", b.id === "t-" + id));
+  $$(".panel").forEach(p => p.hidden = p.id !== "p-" + id);
+  history.replaceState(null, "", "#" + id);
+}
+$$(".tab[role=tab]").forEach(b => b.onclick = () => { ouvrir(b.id.slice(2)); scrollTo(0, 0); });
+if (["modele", "notre", "projet"].includes(location.hash.slice(1))) ouvrir(location.hash.slice(1));
+
+/* ---------- saisie ---------- */
+function construireChamps() {
+  const c = $("#champs"); c.innerHTML = "";
+  INFO.colonnes.forEach((col, i) => {
+    const lib = INFO.libelles[i].replace(/ \(.*\)$/, "");
+    const d = document.createElement("div");
+    d.className = "champ"; d.dataset.g = Math.floor(i / 10); d.hidden = d.dataset.g != groupe;
+    d.innerHTML = `<label for="f-${col}">${esc(lib)}</label><input id="f-${col}" name="${col}" type="number" step="any" min="0" inputmode="decimal" required>
+      <span class="pl">${fmtNb(INFO.plages.min[i])} – ${fmtNb(INFO.plages.max[i])}</span>`;
+    c.appendChild(d);
+  });
+  $$("#champs input").forEach((inp, i) => inp.addEventListener("input", () => { marquerHorsPlage(); realite = null; $("#source").textContent = "Valeurs modifiées à la main."; }));
+}
+function fmtNb(v) { const a = Math.abs(v); return Number(v).toLocaleString("fr-FR", {maximumFractionDigits: a >= 100 ? 1 : a >= 1 ? 2 : 4}); }
+function choisirGroupe(g) {
+  groupe = g;
+  $$(".seg [data-g]").forEach(b => b.setAttribute("aria-selected", b.dataset.g == g));
+  $$("#champs .champ").forEach(d => d.hidden = d.dataset.g != g);
+}
+$$(".seg [data-g]").forEach(b => b.onclick = () => choisirGroupe(+b.dataset.g));
+function remplir(valeurs) {
+  INFO.colonnes.forEach(c => { $("#f-" + c).value = +Number(valeurs[c]).toPrecision(6); });
+  marquerHorsPlage();
+}
+function lire() {
+  const v = {};
+  for (const c of INFO.colonnes) {
+    const s = $("#f-" + c).value.trim().replace(",", ".");
+    if (s === "" || isNaN(+s)) { const i = INFO.colonnes.indexOf(c); choisirGroupe(Math.floor(i / 10)); $("#f-" + c).focus(); throw new Error("Valeur manquante ou invalide : " + INFO.libelles[i]); }
+    v[c] = +s;
+  }
+  return v;
+}
+function marquerHorsPlage() {
+  INFO.colonnes.forEach((c, i) => {
+    const x = parseFloat($("#f-" + c).value.replace(",", "."));
+    $("#f-" + c).classList.toggle("hors", !isNaN(x) && (x < INFO.plages.min[i] || x > INFO.plages.max[i]));
+  });
+}
+
+async function charger(type) {
+  try {
+    let cas;
+    if (type === "hasard") {
+      cas = await api("/api/cas_test");
+      $("#source").innerHTML = `Cas de test n° ${cas.i + 1} sur ${cas.n} (ligne ${cas.indice_wdbc + 1} de WDBC), jamais vu à l'entraînement. Vraie classe cachée jusqu'à la prédiction.`;
+    } else {
+      const ex = await api("/api/exemples");
+      cas = ex[type === "benin" ? 0 : 1];
+      $("#source").innerHTML = `${esc(cas.nom)} : ligne ${cas.indice_wdbc + 1} de WDBC, parmi les 170 cas mis de côté.`;
+    }
+    realite = cas.realite; remplir(cas.valeurs);
+    await predire();
+  } catch (e) { erreur(e); }
+}
+$("#b-benin").onclick = () => charger("benin");
+$("#b-malin").onclick = () => charger("malin");
+$("#b-hasard").onclick = () => charger("hasard");
+
+/* ---------- prédiction ---------- */
+$("#form").addEventListener("submit", e => { e.preventDefault(); predire(); });
+async function predire() {
+  let v; try { v = lire(); } catch (e) { return erreur(e); }
+  const b = $("#b-predire"); b.disabled = true; b.innerHTML = '<span class="charge"></span> Calcul…';
+  try {
+    const r = await api("/api/predire", {valeurs: v});
+    derniereSaisie = v; explCache = {};
+    afficher(r);
+    if (matchMedia("(max-width:900px)").matches) $("#resultat").scrollIntoView({behavior: "smooth", block: "start"});
+    expliquer();
+  } catch (e) { erreur(e); }
+  finally { b.disabled = false; b.textContent = "Prédire et expliquer"; }
+}
+function afficher(r) {
+  $("#vide").hidden = true; $("#sortie").hidden = false;
+  const malin = r.classe === 1;
+  $("#v-rond").style.background = malin ? "var(--eosin)" : "var(--benin)";
+  $("#v-rond").innerHTML = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/>${malin ? '<path d="M12 7v6"/><path d="M12 17h.01"/>' : '<path d="m8 12 3 3 5-6"/>'}</svg>`;
+  $("#v-bloc").classList.toggle("malin", malin);
+  $("#v-titre").textContent = malin ? "Cancéreux (malin)" : "Normal (bénin)";
+  $("#v-sous").textContent = `Probabilité « cancéreux » : ${pct(r.proba_cancereux)} · « normal » : ${pct(r.proba_normal)}`;
+  $("#v-curseur").style.left = (100 * r.proba_cancereux) + "%";
+  $("#v-realite").innerHTML = realite === null ? "" :
+    `<p class="realite ${realite === r.classe ? "bon" : "faux"}">Vraie classe de ce cas : <b>${realite ? "cancéreux" : "normal"}</b> — le réseau ${realite === r.classe ? "a raison" : "se trompe"}.</p>`;
+  $("#v-alerte").innerHTML = r.hors_plage.length ? `<p class="alerte"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>${r.hors_plage.length} valeur(s) hors de la plage d'entraînement (${r.hors_plage.slice(0, 3).map(h => esc(h.libelle)).join(", ")}${r.hors_plage.length > 3 ? "…" : ""}) : le réseau extrapole, prudence.</span></p>` : "";
+}
+
+/* ---------- explications ---------- */
+$$(".seg [data-m]").forEach(b => b.onclick = () => { methode = b.dataset.m; $$(".seg [data-m]").forEach(x => x.setAttribute("aria-selected", x === b)); expliquer(); });
+async function expliquer() {
+  if (!derniereSaisie) return;
+  const corps = $("#expl-corps");
+  if (explCache[methode]) return rendreExpl(explCache[methode]);
+  corps.innerHTML = `<p class="note"><span class="charge"></span> Calcul ${methode.toUpperCase()} sur le serveur…</p>`;
+  const m = methode;
+  try {
+    const r = await api("/api/expliquer", {valeurs: derniereSaisie, methode: m});
+    explCache[m] = r; if (m === methode) rendreExpl(r);
+  } catch (e) { corps.innerHTML = `<p class="alerte">${esc(e.message)}</p>`; }
+}
+function barres(items, max) {
+  return items.map(it => {
+    const w = Math.min(50, 50 * Math.abs(it.v) / max), pos = it.v >= 0;
+    return `<div class="barre" title="${esc(it.titre || it.nom)}"><span class="nom">${esc(it.nom)}</span>
+      <span class="axe"><span style="${pos ? "left:50%" : "right:50%"};width:${w}%;background:${pos ? "var(--eosin)" : "var(--benin)"}"></span></span>
+      <span class="v">${it.v >= 0 ? "+" : "−"}${nf(Math.abs(100 * it.v), 1)}</span></div>`;
+  }).join("");
+}
+function rendreExpl(r) {
+  const c = $("#expl-corps");
+  if (r.methode === "SHAP") {
+    const top = r.contributions.slice(0, 10);
+    const max = Math.max(...top.map(t => Math.abs(t.contribution)), 1e-9);
+    const reste = r.contributions.slice(10).reduce((s, t) => s + t.contribution, 0);
+    c.innerHTML = `<p class="note">Point de départ (prédiction moyenne) : <b>${pct(r.valeur_de_base)}</b>. Chaque barre déplace la probabilité « cancéreux » ; total : ${pct(r.valeur_de_base)} ${r.somme_contributions >= 0 ? "+" : "−"} ${nf(Math.abs(100 * r.somme_contributions), 1)} points = <b>${pct(r.prediction)}</b>.</p>
+      <div class="legende"><span>← vers « normal »</span><span>vers « cancéreux » →</span></div>
+      <div class="barres">${barres(top.map(t => ({nom: t.libelle, v: t.contribution, titre: `${t.libelle} = ${fmtNb(t.valeur)}`})), max)}</div>
+      <p class="note">Les 20 autres mesures : ${reste >= 0 ? "+" : "−"}${nf(Math.abs(100 * reste), 1)} points. Valeurs en points de pourcentage. Écart d'additivité : ${r.ecart_additivite.toExponential(1)}.<br>${esc(r.bibliotheque)} · référence : ${esc(r.fond)} · ${nf(r.duree_s, 2)} s · poids du réseau inchangés : ${r.poids_inchanges ? "oui" : "NON"}</p>`;
+  } else {
+    const max = Math.max(...r.conditions.map(t => Math.abs(t.poids)), 1e-9);
+    const fid = r.r2_local >= 0.5 ? "bonne" : r.r2_local >= 0.2 ? "moyenne" : "faible";
+    c.innerHTML = `<p class="note">LIME résume le réseau autour de ce cas par une règle linéaire sur 10 conditions. Fidélité locale (R²) : <b>${nf(r.r2_local, 2)}</b> (${fid}) ; prédiction du résumé : ${pct(r.prediction_locale)} contre ${pct(r.prediction)} pour le réseau.</p>
+      <div class="legende"><span>← vers « normal »</span><span>vers « cancéreux » →</span></div>
+      <div class="barres">${barres(r.conditions.map(t => ({nom: t.condition, v: t.poids, titre: `${t.condition} (valeur : ${fmtNb(t.valeur)})`})), max)}</div>
+      <p class="note">${fid === "faible" ? "R² faible : le réseau est presque constant autour de ce cas, la règle linéaire l'explique mal ; préférez SHAP ici.<br>" : ""}Poids en points de pourcentage. ${esc(r.bibliotheque)} · ${esc(r.reglages)} · ${nf(r.duree_s, 2)} s · poids du réseau inchangés : ${r.poids_inchanges ? "oui" : "NON"}</p>`;
+  }
+}
+
+/* ---------- onglet « Le modèle » ---------- */
+function rendreModele() {
+  const I = INFO, R = I.resume_30_essais, A = I.article, e1 = I.indicateurs_essai1;
+  const cv = I.tableau7 ? I.tableau7.reduce((s, r) => s + r.acc_test, 0) / I.tableau7.length : null;
+  $("#chiffres").innerHTML = `
+    <div class="card"><p class="eyebrow">Test, 170 cas · 30 essais</p><div class="chiffre">${nf(R.acc_test_170.moyenne)} %<small> ± ${nf(R.acc_test_170.ecart_type)}</small></div>
+      <div class="compar"><span>Article : <b>${nf(A.tableau3_moyennes.test)} %</b></span><span>Étendue : <b>${nf(R.acc_test_170.min)}–${nf(R.acc_test_170.max)}</b></span></div></div>
+    <div class="card"><p class="eyebrow">Validation croisée 10 plis</p><div class="chiffre">${cv === null ? "—" : nf(cv) + " %"}</div>
+      <div class="compar"><span>Article : <b>${nf(A.tableau7_moyennes.test)} %</b></span></div></div>
+    <div class="card"><p class="eyebrow">Modèle servi · essai n° 1</p><div class="chiffre">${nf(e1.acc_test_170)} %</div>
+      <div class="compar"><span>AUC : <b>${nf(e1.auc_170, 3)}</b></span><span>arrêt : <b>époque ${I.entrainement.epoques}</b></span></div></div>`;
+
+  const lignes = [
+    ["Données", "WDBC : 569 cas (357 normaux, 212 cancéreux), 30 mesures", "a"],
+    ["Entrées", "30 (l'article écrit 31 ; WDBC n'a que 30 mesures)", "c"],
+    ["Prétraitement", "mapminmax sur [−1, 1], réglé sur les 399 cas d'entraînement ; « filtrage du bruit » non décrit, donc non appliqué", "m"],
+    ["Couche cachée", "15 neurones, sigmoïde tansig", "a"],
+    ["Sortie", "2 neurones softmax ; coût : entropie croisée", "a"],
+    ["Initialisation", "Nguyen-Widrow (initnw)", "m"],
+    ["Entraînement", "trainscg (gradient conjugué mis à l'échelle) ; 1 000 époques max ; gradient min 10⁻⁶", "m"],
+    ["Arrêt anticipé", "6 échecs de validation ; on garde le réseau de la meilleure époque", "m"],
+    ["Découpage", "569 → 399 / 170 au hasard, puis 399 → 279 / 60 / 60", "a"],
+    ["Répétitions", "30 essais indépendants", "a"],
+    ["Modèle servi", "essai n° 1, choisi avant de voir les résultats (pas le meilleur des 30)", "c"],
+  ];
+  const T = {a: "article", m: "MATLAB", c: "choix"};
+  $("#reglages").innerHTML = lignes.map(l => `<tr><th style="width:22%">${l[0]}</th><td>${esc(l[1])}<span class="tag ${l[2]}">${T[l[2]]}</span></td></tr>`).join("");
+
+  const s170 = e1.scores_170, s399 = e1.scores_399, t4 = A.tableau4;
+  const ligne = (nom, art, nous, std) => `<tr><td>${nom}</td><td class="n">${art === null ? "—" : nf(art) + " %"}</td><td class="n">${nf(nous)} %${std != null ? " ± " + nf(std) : ""}</td></tr>`;
+  $("#compar").innerHTML = `<tr><th>Indicateur</th><th class="n">Article</th><th class="n">Notre reproduction</th></tr>
+    ${ligne("Exactitude entraînement (moyenne 30 essais)", A.tableau3_moyennes.entrainement, R.acc_entrainement.moyenne, R.acc_entrainement.ecart_type)}
+    ${ligne("Exactitude validation (moyenne 30 essais)", A.tableau3_moyennes.validation, R.acc_validation.moyenne, R.acc_validation.ecart_type)}
+    ${ligne("Exactitude test (moyenne 30 essais)", A.tableau3_moyennes.test, R.acc_test_170.moyenne, R.acc_test_170.ecart_type)}
+    ${ligne("Sensibilité test, positif = normal (moyenne 30)", t4.test.sensibilite, R.sensibilite_170.moyenne, R.sensibilite_170.ecart_type)}
+    ${ligne("Spécificité test (moyenne 30)", t4.test.specificite, R.specificite_170.moyenne, R.specificite_170.ecart_type)}
+    ${ligne("F-score test (moyenne 30)", t4.test.f_score, R.f_score_170.moyenne, R.f_score_170.ecart_type)}
+    ${ligne("Validation croisée, test (10 plis)", A.tableau7_moyennes.test, cv)}
+    <tr><td>Époques (meilleure / arrêt)</td><td class="n">${A.figure5.meilleure_epoque} / ${A.figure5.epoques}</td><td class="n">${nf(R.meilleure_epoque.moyenne, 0)} / ${nf(R.epoques.moyenne, 0)} en moyenne</td></tr>`;
+
+  $("#ecarts").innerHTML = [
+    `Notre exactitude de test moyenne (${nf(R.acc_test_170.moyenne)} %) est inférieure de ${nf(A.tableau3_moyennes.test - R.acc_test_170.moyenne)} point aux 98,8 % annoncés. Elle reste dans la plage habituelle des modèles publiés sur WDBC ${I.controle ? `(une régression logistique fait ${nf(I.controle.logistique)} % sur nos mêmes découpages)` : ""}.`,
+    `Nos 30 essais varient de ${nf(R.acc_test_170.min)} à ${nf(R.acc_test_170.max)} % (écart-type ${nf(R.acc_test_170.ecart_type)}) ; ceux de l'article de 98,3 à 99,2 %. Avec 170 cas de test, une seule erreur fait déjà 0,6 point.`,
+    `Avec 170 cas, l'exactitude ne peut prendre que des valeurs k/170 (98,24 %, 98,82 %, 99,41 %…). Plusieurs valeurs du tableau 3 (98,7 %, 98,5 %, 99,2 %…) n'en font pas partie : l'article ne dit pas sur quel ensemble porte sa colonne « test ».`,
+    `Le hasard de MATLAB (graines de découpage et d'initialisation) n'est pas publié : un écart d'un essai à l'autre est attendu, pas une erreur de reproduction.`,
+    ...(I.tableau2 ? [`Tableau 2 : sur 30 répétitions par case, 15 neurones ne se détache pas des autres valeurs de 10 à 20 (moyennes de validation entre ${nf(Math.min(...I.tableau2.map(r => r.mean)))} et ${nf(Math.max(...I.tableau2.map(r => r.mean)))} %).`] : []),
+  ].map(t => `<li>${t}</li>`).join("");
+
+  const legendes = {
+    "fig_apprentissage.png": "Entropie croisée par époque, essai n° 1 (équivalent de la figure 5 de l'article).",
+    "fig_matrices.png": "Matrices de confusion de l'essai n° 1 : 399 cas d'entraînement et 170 cas de test (figures 8 et 10).",
+    "fig_roc.png": "Courbes ROC de l'essai n° 1 (figures 9 et 11).",
+    "fig_30_essais.png": "Les 30 essais de l'article (tableau 3) et les nôtres. Trait : médiane.",
+  };
+  $("#figs").innerHTML = I.figures.filter(f => legendes[f]).map(f =>
+    `<figure class="${["fig_30_essais.png","fig_matrices.png"].includes(f) ? "large" : ""}"><img src="${API}/figures/${f}" alt="${esc(legendes[f])}" loading="lazy"><figcaption>${esc(legendes[f])}</figcaption></figure>`).join("");
+
+  if (I.shap_global) {
+    const imp = I.shap_global.importance.slice(0, 10), max = imp[0].moyenne_abs;
+    $("#shap-global").innerHTML = imp.map(t => `<div class="barre"><span class="nom">${esc(t.libelle)}</span>
+      <span class="axe simple" style="background:none"><span style="left:0;width:${100 * t.moyenne_abs / max}%;background:var(--hema)"></span></span>
+      <span class="v">${nf(100 * t.moyenne_abs, 1)}</span></div>`).join("") + `<p class="note">En points de pourcentage de probabilité. Calcul : ${I.shap_global.n_cas} cas, ${I.shap_global.nsamples} échantillons par cas.</p>`;
+  }
+  if (I.tableau3) $("#t3").innerHTML = `<tr><th>Essai</th><th class="n">Entraînement</th><th class="n">Validation</th><th class="n">Test interne (60)</th><th class="n">Test (170)</th><th class="n">Époques</th></tr>` +
+    I.tableau3.map(r => `<tr><td>${r.essai}</td><td class="n">${nf(r.acc_entrainement)}</td><td class="n">${nf(r.acc_validation)}</td><td class="n">${nf(r.acc_test_interne)}</td><td class="n">${nf(r.acc_test_170)}</td><td class="n">${r.epoques}</td></tr>`).join("");
+  if (I.tableau2) {
+    const dec = [...new Set(I.tableau2.map(r => r.decoupage))];
+    const neur = [...new Set(I.tableau2.map(r => r.neurones))];
+    $("#t2").innerHTML = `<tr><th>Neurones</th>${dec.map(d => `<th class="n">${d}</th>`).join("")}</tr>` +
+      neur.map(n => `<tr${n === 15 ? ' style="font-weight:600"' : ""}><td>${n}</td>${dec.map(d => { const r = I.tableau2.find(x => x.decoupage === d && x.neurones === n); return `<td class="n">${nf(r.mean)}</td>`; }).join("")}</tr>`).join("") +
+      `<tr><td>Article, 15 neurones</td>${dec.map(d => `<td class="n">${nf(A.tableau2_validation_15_neurones[d])}</td>`).join("")}</tr>`;
+  }
+  if (I.tableau7) $("#t7").innerHTML = `<tr><th>Pli</th><th class="n">Entraînement</th><th class="n">Test</th><th class="n">Cas de test</th></tr>` +
+    I.tableau7.map(r => `<tr><td>${r.pli}</td><td class="n">${nf(r.acc_entrainement)}</td><td class="n">${nf(r.acc_test)}</td><td class="n">${r.n_test}</td></tr>`).join("");
+  $("#libs").textContent = `Sur ce serveur : SHAP ${I.explications.shap || "absent"} · LIME ${I.explications.lime === "officielle" ? "bibliothèque officielle" : "réimplémentation (bibliothèque lime non installée)"}.`;
+}
+
+
+function rendreAuteurs() {
+  const I = INFO, R = I.resume_30_essais;
+  const etapes = [
+    ["Collecte", "WDBC (UCI) : 569 cas, 30 mesures, 357 bénins et 212 malins.", "identique"],
+    ["Prétraitement", "Mise à l'échelle mapminmax sur [−1, 1] (MATLAB). Le « filtrage du bruit » n'est pas décrit : non appliqué.", "défaut MATLAB"],
+    ["MATLAB", "L'outil « Neural Network Pattern Recognition » (patternnet) est recodé en Python : tansig, softmax, entropie croisée, trainscg, Nguyen-Widrow.", "recodé"],
+    ["Division", "569 → 399 / 170 au hasard, puis 399 → 279 / 60 / 60 ; 30 répétitions (tableau 3).", "identique"],
+    ["Entraînement", `15 neurones ; arrêt après 6 échecs de validation : ${nf(R.epoques.moyenne, 0)} époques en moyenne (article : 26).`, "identique"],
+    ["Taguchi", "Grille de 10 à 20 neurones × 4 découpages (tableau 2), un essai par case comme l'article, puis 30 essais par case.", "grille rejouée"],
+    ["Évaluation", "Exactitude, sensibilité, spécificité, F-score, matrices (fig. 8, 10), ROC (fig. 9, 11), validation croisée (tableau 7), 20 autres classifieurs (tableau 5).", "identique"],
+  ];
+  $("#trajet-auteurs").innerHTML = etapes.map(e => `<li><b>${e[0]}</b> — ${esc(e[1])} <span class="tag ${e[2] === "identique" ? "a" : "m"}">${e[2]}</span></li>`).join("");
+  if (I.tableau5) {
+    $("#fig-t5").src = `${API}/figures/fig_tableau5.png`;
+    const nom = m => m.split(" ").slice(1).join(" ");
+    $("#t5").innerHTML = `<tr><th>Modèle</th><th class="n">Article</th><th class="n">Nous : 30 essais (170 cas)</th><th class="n">Nous : CV 5 plis (569)</th></tr>` +
+      I.tableau5.map(r => `<tr${r.modele.includes("IANN") ? ' class="hl"' : ""}><td>${esc(nom(r.modele))}</td><td class="n">${nf(r.article)} %</td><td class="n">${nf(r.moyenne)} ± ${nf(r.ecart_type)}</td><td class="n">${r.cv5_569 == null ? "—" : nf(r.cv5_569) + " %"}</td></tr>`).join("");
+    const t = I.tableau5.filter(r => !r.modele.includes("IANN"));
+    const iann = I.tableau5.find(r => r.modele.includes("IANN"));
+    const mieux = t.filter(r => r.moyenne > iann.moyenne).map(r => nom(r.modele));
+    const best = t.reduce((a, b) => (a.moyenne > b.moyenne ? a : b));
+    $("#ecarts-t5").innerHTML = [
+      `Dans l'article, l'IANN (98,8 %) dépasse les 20 modèles. Dans notre reproduction, l'IANN fait ${nf(iann.moyenne)} % : ${mieux.length ? `${mieux.length} modèle(s) font mieux en moyenne (${mieux.map(esc).join(", ")}), le meilleur étant ${esc(nom(best.modele))} avec ${nf(best.moyenne)} %` : "il reste devant les 20 modèles"}. Les écarts entre les meilleurs modèles restent de l'ordre d'un point, soit moins qu'un écart-type.`,
+      `Boosted Trees et RUSBoosted Trees valent 62,7 % dans l'article : c'est exactement la part de cas bénins (357/569). Ces deux modèles ont donc répondu « bénin » à tous les cas, ce qui ressemble à un échec d'entraînement. Chez nous, ils atteignent ${nf(t.find(r => r.modele.includes("Boosted Trees")).moyenne)} % et ${nf(t.find(r => r.modele.includes("RUSBoosted")).moyenne)} %.`,
+      `Le Fine Gaussian SVM est mauvais dans les deux cas (noyau trop étroit : il apprend par cœur). En revanche, le Fine KNN (79,8 %) et le Subspace KNN (85,4 %) de l'article restent inexpliqués : nous obtenons ${nf(t.find(r => r.modele.includes("Fine KNN")).moyenne)} % et ${nf(t.find(r => r.modele.includes("Subspace KNN")).moyenne)} %, et encore ${nf(t.find(r => r.modele.includes("Fine KNN")).sans_standardisation)} % et ${nf(t.find(r => r.modele.includes("Subspace KNN")).sans_standardisation)} % sans standardisation.`,
+      `L'article ne dit pas comment ces 20 modèles ont été validés. Nous donnons deux protocoles : les 30 découpages de l'IANN, et la validation croisée à 5 plis, réglage par défaut de Classification Learner.`,
+    ].map(x => `<li>${x}</li>`).join("");
+  }
+  $("#t6").innerHTML = `<tr><th>Auteurs</th><th>Méthode</th><th class="n">Exactitude annoncée</th></tr>` +
+    I.tableau6.map(r => `<tr><td>${esc(r.auteurs)}</td><td>${esc(r.methode)}</td><td class="n">${nf(r.exactitude, 2)} %</td></tr>`).join("") +
+    `<tr class="hl"><td>Rahman et al. (2021)</td><td>IANN</td><td class="n">98,80 %</td></tr>`;
+}
+
+function rendreNotre() {
+  const N = INFO.notre; if (!N) { $("#notre-etapes").innerHTML = '<p class="alerte">Lancez <span class="mono">python -m nucleo.notre_methodologie</span> pour produire ces résultats.</p>'; return; }
+  const E = N.exploration, C = N.choix_neurones, r56 = N.etape56;
+  const get = n => r56.find(r => r.modele.startsWith(n));
+  const ligne = r => `<tr${r.modele.includes("IANN") ? ' class="hl"' : ""}><td>${esc(r.modele)}</td><td class="n">${nf(r.exactitude_moy)} ± ${nf(r.exactitude_et)}</td><td class="n">${nf(r.precision_moy)}</td><td class="n">${nf(r.rappel_moy)}</td><td class="n">${nf(r.f1_moy)}</td><td class="n">${nf(r.auc_moy, 3)}</td><td class="n">${r.fn_total_30_essais}</td></tr>`;
+  const entete = `<tr><th>Modèle</th><th class="n">Exactitude</th><th class="n">Précision</th><th class="n">Rappel</th><th class="n">F1</th><th class="n">AUC</th><th class="n">Cancers manqués (30 essais)</th></tr>`;
+  const reseaux = r56.filter(r => r.modele.includes("ANN"));
+  const autres = r56.filter(r => !r.modele.includes("ANN") || r.modele.includes("IANN"));
+  const meilleur = r56.reduce((a, b) => (a.exactitude_moy > b.exactitude_moy ? a : b));
+  const r4 = N.etape4, n4 = r4.map(r => r.neurones);
+  const vmin = Math.min(...r4.map(r => r.cv_moy)), vmax = Math.max(...r4.map(r => r.cv_moy));
+  const fig = (f, alt) => `<div class="figs" style="margin-top:.7rem"><figure class="large"><img src="${API}/figures/${f}" alt="${esc(alt)}" loading="lazy"></figure></div>`;
+  const etapes = [
+    [1, "Données", "Comprendre", "Lire le jeu, statistiques (moyenne, écart-type, min, max), distributions par classe.",
+      `${E.n_cas} cas, ${E.n_variables} mesures, ${E.manquantes} valeur manquante. ${E.benins} bénins (${nf(E.part_benins)} %) et ${E.malins} malins : un modèle qui répondrait toujours « bénin » aurait déjà ${nf(E.part_benins)} %, d'où l'usage du rappel et du F1. Les mesures qui séparent le mieux les classes : ${N.etape1.slice(0, 4).map(r => esc(r.libelle)).join(", ")}.`
+      + fig("fig_etape1_exploration.png", "Distributions des 6 mesures les plus discriminantes")],
+    [2, "Données", "Prétraiter", "Vérifier les valeurs manquantes, normaliser, découper en entraînement, validation et test.",
+      `Aucune valeur manquante. Les mesures vont de 0,001 à plus de 4 000 : on normalise (mise à l'échelle sur [−1, 1] pour les réseaux, standardisation pour SVM, KNN et régression logistique). <b>Différence avec l'article</b> : la normalisation est réglée sur les seuls cas d'entraînement, jamais sur la validation ni le test (pas de fuite d'information). Découpage : les mêmes 30 tirages 399 / 170 que la reproduction.`],
+    [3, "Modélisation", "Modèle de base", "Un premier réseau simple, qui sert de référence : 10 neurones, la valeur par défaut de MATLAB.",
+      `Exactitude ${nf(get("Modèle de base").exactitude_moy)} % ± ${nf(get("Modèle de base").exactitude_et)}, rappel des cancers ${nf(get("Modèle de base").rappel_moy)} %. C'est le point de comparaison des étapes suivantes.`],
+    [4, "Modélisation", "Taguchi (et validation croisée)", "Neurones testés de 10 à 20. Taguchi : exactitude de validation répétée sur 30 tirages, rapport signal/bruit « plus grand est meilleur », S/N = −10·log₁₀(moyenne de 1/y²). Validation croisée : 5 plis sur les 399 cas d'apprentissage, pour chacun des 30 tirages.",
+      `Taguchi retient <b>${C.taguchi} neurones</b> ; la validation croisée retient <b>${C.validation_croisee_global} neurones</b> (et, tirage par tirage, des valeurs de 10 à 20). Toutes les tailles donnent entre ${nf(100 * vmin)} et ${nf(100 * vmax)} % en validation croisée : <b>le nombre de neurones compte peu</b> sur WDBC, l'écart est plus petit que la variabilité d'un tirage à l'autre. Le 15 de l'article n'est ni confirmé ni contredit.`
+      + fig("fig_etape4_neurones.png", "Choix du nombre de neurones par Taguchi et par validation croisée")
+      + `<details><summary>Détail par nombre de neurones</summary><table><tr><th>Neurones</th><th class="n">Validation (moy.)</th><th class="n">S/N Taguchi (dB)</th><th class="n">CV 5 plis (moy.)</th></tr>${r4.map(r => `<tr${r.neurones === 15 ? ' class="hl"' : ""}><td>${r.neurones}</td><td class="n">${nf(100 * r.val_moy)} %</td><td class="n">${nf(r.sn_taguchi, 3)}</td><td class="n">${nf(100 * r.cv_moy, 2)} %</td></tr>`).join("")}</table></details>`],
+    [5, "Évaluation", "Évaluer", "Précision, rappel, F1, matrice de confusion, avec « malin » comme classe positive (un cancer manqué est l'erreur la plus grave).",
+      `<div style="overflow:auto"><table>${entete}${reseaux.map(ligne).join("")}</table></div><p class="note">Moyennes sur 30 essais, 170 cas de test chacun. « Cancers manqués » : total des faux négatifs sur les 30 essais (30 × 63 cancers environ).</p>`],
+    [6, "Évaluation", "Comparer", "SVM, Random Forest, régression logistique et KNN, sur les mêmes découpages.",
+      `<div style="overflow:auto"><table>${entete}${autres.map(ligne).join("")}</table></div><p>Meilleur modèle en moyenne : <b>${esc(meilleur.modele)}</b> (${nf(meilleur.exactitude_moy)} %). Les réseaux de neurones, la SVM et la régression logistique sont à moins d'un point les uns des autres.</p>`
+      + fig("fig_etape6_comparaison.png", "Comparaison des modèles sur 30 essais")],
+    [7, "Explicabilité", "Expliquer", "SHAP et LIME sur les prédictions, sans modifier le modèle.",
+      `Intégrés à l'onglet <a href="#predire" onclick="ouvrir('predire');return false">Prédire</a> : chaque prédiction s'accompagne de ses contributions SHAP (qui s'additionnent exactement) et de la règle locale LIME (bibliothèque officielle). Mesures les plus influentes sur les 170 cas de test : ${INFO.shap_global ? INFO.shap_global.importance.slice(0, 3).map(t => esc(t.libelle)).join(", ") : "—"}.`],
+  ];
+  $("#notre-etapes").innerHTML = etapes.map(e => `<div class="card etape"><div class="num">${e[0]}</div><div><p class="lot">${e[1]}</p><h3>${e[2]}</h3><p class="small">${e[3]}</p><div class="res">${e[4]}</div></div></div>`).join("");
+}
+
+let toastT;
+function erreur(e) {
+  const t = $("#toast"); t.textContent = e.message || e; t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 6000);
+}
+
+/* ---------- démarrage ---------- */
+(async () => {
+  try {
+    INFO = await api("/api/info");
+    const sante = await api("/api/sante");
+    imageModelReady = Boolean(sante.image_model && sante.image_model.disponible);
+    $("#image-status").textContent = imageModelReady ? "Modèle d’image prêt." : "Modèle d’image indisponible.";
+    $("#image-status").classList.toggle("error", !imageModelReady);
+    $("#etat").textContent = "serveur connecté"; $("#etat").className = "etat ok";
+    construireChamps(); rendreModele(); rendreAuteurs(); rendreNotre();
+  } catch (e) {
+    $("#etat").textContent = "serveur absent"; $("#etat").className = "etat ko";
+    $("#erreur-serveur").hidden = false;
+    $$("#p-predire button, #p-predire input").forEach(x => x.disabled = true);
+  }
+})();
+</script>
+</body>
+</html>

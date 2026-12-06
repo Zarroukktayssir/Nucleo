@@ -1,0 +1,45 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1. Lancer l'application (serveur Flask)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "nucleo.api",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "NUCLEO_NAVIGATEUR": "1"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "2. Refaire la reproduction (30 essais, tableaux, figures)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "nucleo.reproduction",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "2b. Refaire notre méthodologie (7 étapes de la présentation)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "nucleo.notre_methodologie",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "3. Lancer les tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": [
+        "-q",
+        "-rs"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+study_site,number_of_patients,number_of_wsis,pap_wsi_count,mgg_wsi_count,non_cancerous_patient_count,cancerous_patient_count,non_cancerous_wsi_count,cancerous_wsi_count,c1_patient_count,c1_wsi_count,c2_patient_count,c2_wsi_count,c3_patient_count,c3_wsi_count,c4_patient_count,c4_wsi_count,c5_patient_count,c5_wsi_count,patch_count_c1,patch_count_c2,patch_count_c3,patch_count_c4,patch_count_c5,total_patch_count
+"All India Institute of Medical Sciences, Raebareli",8,8,0,8,7,1,7,1,0,0,6,6,1,1,0,0,1,1,1,56,1,0,21,79
+"Amrita Hospital, Kochi",7,10,10,0,0,7,0,10,0,0,0,0,0,0,1,1,6,9,0,0,0,36,221,257
+"Lokmanya Tilak MMC, Mumbai",1,1,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,25,25
+"Dr. Balasaheb Vikhe Patil Rural Medical College, Loni",6,18,10,8,3,3,9,9,0,0,3,9,0,0,0,0,3,9,1,115,2,1,163,282
+"Gandhi Medical College, Secunderabad",4,4,4,0,4,0,4,0,0,0,3,3,1,1,0,0,0,0,0,45,24,17,0,86
+"Government Institute of Medical Sciences, Noida",35,53,13,40,22,13,37,16,0,0,21,36,1,1,1,1,12,15,0,570,70,20,260,920
+"Government Medical College and Hospital, Chandigarh",28,41,18,23,20,8,29,12,0,0,20,29,0,0,1,1,7,11,0,512,43,21,326,902
+"Government Medical College, Vizianagaram (GMCV)",6,11,8,3,0,6,0,11,0,0,0,0,0,0,0,0,6,11,0,0,4,0,211,215
+"Lokmanya Tilak MMC, Mumbai",4,4,3,1,0,4,0,4,0,0,0,0,0,0,0,0,4,4,0,0,1,9,74,84
+"Mandya Institute of Medical Sciences, Mandya",10,28,14,14,0,10,0,28,0,0,0,0,0,0,0,0,10,28,0,0,4,7,452,463
+"Lokmanya Tilak MMC, Mumbai",1,1,0,1,1,0,1,0,0,0,1,1,0,0,0,0,0,0,0,16,1,0,0,17
+"NEIGRIHMS, Meghalaya",6,18,9,9,6,0,18,0,1,4,5,14,0,0,0,0,0,0,2,175,18,0,0,195
+"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences, Rohtak",65,73,15,58,40,25,45,28,0,0,38,43,2,2,0,0,25,28,0,505,87,58,429,1079
+"Rajendra Institute of Medical Sciences, Ranchi",43,72,39,33,34,9,60,12,1,2,31,55,2,3,3,4,6,8,7,865,60,73,91,1096
+"Regional Institute of Medical Sciences, Imphal",60,88,34,54,50,10,70,18,2,3,46,64,2,3,2,5,8,13,22,671,134,92,260,1179
+"Sawai Man Singh Medical College, Jaipur",35,38,12,26,21,14,23,15,0,0,19,20,2,3,3,3,11,12,0,152,27,64,211,454
+"Lokmanya Tilak MMC, Mumbai",2,2,1,1,1,1,1,1,0,0,1,1,0,0,0,0,1,1,0,24,2,0,34,60

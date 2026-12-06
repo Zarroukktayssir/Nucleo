@@ -1,0 +1,157 @@
+{
+ "n_cas": 170,
+ "nsamples": 500,
+ "duree_s": 2.1,
+ "importance": [
+  {
+   "colonne": "points_concaves_pire",
+   "libelle": "Points concaves (pire valeur)",
+   "moyenne_abs": 0.0861938919272729
+  },
+  {
+   "colonne": "rayon_pire",
+   "libelle": "Rayon (pire valeur)",
+   "moyenne_abs": 0.07593207445482902
+  },
+  {
+   "colonne": "points_concaves_moy",
+   "libelle": "Points concaves (moyenne)",
+   "moyenne_abs": 0.05592975267136943
+  },
+  {
+   "colonne": "texture_pire",
+   "libelle": "Texture (pire valeur)",
+   "moyenne_abs": 0.05358817561056156
+  },
+  {
+   "colonne": "perimetre_pire",
+   "libelle": "Périmètre (pire valeur)",
+   "moyenne_abs": 0.048636351053218965
+  },
+  {
+   "colonne": "lissage_pire",
+   "libelle": "Lissage (pire valeur)",
+   "moyenne_abs": 0.03322764389022174
+  },
+  {
+   "colonne": "concavite_moy",
+   "libelle": "Concavité (moyenne)",
+   "moyenne_abs": 0.028542344381033202
+  },
+  {
+   "colonne": "rayon_moy",
+   "libelle": "Rayon (moyenne)",
+   "moyenne_abs": 0.01695637994618842
+  },
+  {
+   "colonne": "symetrie_pire",
+   "libelle": "Symétrie (pire valeur)",
+   "moyenne_abs": 0.014355513176458293
+  },
+  {
+   "colonne": "aire_moy",
+   "libelle": "Aire (moyenne)",
+   "moyenne_abs": 0.011114302546518143
+  },
+  {
+   "colonne": "texture_moy",
+   "libelle": "Texture (moyenne)",
+   "moyenne_abs": 0.008436500248073131
+  },
+  {
+   "colonne": "aire_pire",
+   "libelle": "Aire (pire valeur)",
+   "moyenne_abs": 0.008035763547254203
+  },
+  {
+   "colonne": "compacite_es",
+   "libelle": "Compacité (erreur standard)",
+   "moyenne_abs": 0.007608555124696952
+  },
+  {
+   "colonne": "dimension_fractale_moy",
+   "libelle": "Dimension fractale (moyenne)",
+   "moyenne_abs": 0.0068933168930256986
+  },
+  {
+   "colonne": "lissage_moy",
+   "libelle": "Lissage (moyenne)",
+   "moyenne_abs": 0.004515265856868022
+  },
+  {
+   "colonne": "dimension_fractale_es",
+   "libelle": "Dimension fractale (erreur standard)",
+   "moyenne_abs": 0.00418440549268563
+  },
+  {
+   "colonne": "texture_es",
+   "libelle": "Texture (erreur standard)",
+   "moyenne_abs": 0.003758658199153568
+  },
+  {
+   "colonne": "rayon_es",
+   "libelle": "Rayon (erreur standard)",
+   "moyenne_abs": 0.002665732472274317
+  },
+  {
+   "colonne": "symetrie_moy",
+   "libelle": "Symétrie (moyenne)",
+   "moyenne_abs": 0.001998971761469432
+  },
+  {
+   "colonne": "concavite_es",
+   "libelle": "Concavité (erreur standard)",
+   "moyenne_abs": 0.0015882635898838316
+  },
+  {
+   "colonne": "points_concaves_es",
+   "libelle": "Points concaves (erreur standard)",
+   "moyenne_abs": 0.001429294668969652
+  },
+  {
+   "colonne": "compacite_pire",
+   "libelle": "Compacité (pire valeur)",
+   "moyenne_abs": 0.0010256396350783116
+  },
+  {
+   "colonne": "concavite_pire",
+   "libelle": "Concavité (pire valeur)",
+   "moyenne_abs": 0.0008204970094531604
+  },
+  {
+   "colonne": "compacite_moy",
+   "libelle": "Compacité (moyenne)",
+   "moyenne_abs": 0.0006474041225741851
+  },
+  {
+   "colonne": "dimension_fractale_pire",
+   "libelle": "Dimension fractale (pire valeur)",
+   "moyenne_abs": 0.0006159990180710058
+  },
+  {
+   "colonne": "aire_es",
+   "libelle": "Aire (erreur standard)",
+   "moyenne_abs": 0.0005966900509780104
+  },
+  {
+   "colonne": "perimetre_es",
+   "libelle": "Périmètre (erreur standard)",
+   "moyenne_abs": 0.0004368904590706458
+  },
+  {
+   "colonne": "lissage_es",
+   "libelle": "Lissage (erreur standard)",
+   "moyenne_abs": 0.0002725047925521646
+  },
+  {
+   "colonne": "symetrie_es",
+   "libelle": "Symétrie (erreur standard)",
+   "moyenne_abs": 0.0002603355053170291
+  },
+  {
+   "colonne": "perimetre_moy",
+   "libelle": "Périmètre (moyenne)",
+   "moyenne_abs": 7.37787211210604e-05
+  }
+ ]
+}

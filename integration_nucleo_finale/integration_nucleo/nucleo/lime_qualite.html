@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrôle qualité de LIME</title>
+<style>
+:root{--bg:#f3f6f8;--surface:#fff;--lift:#eef3f5;--line:#dce5e9;--ink:#1c2a31;--soft:#3f525b;--mute:#62737b;
+  --hema:#12707f;--hema-t:#e2eef1;--eosin:#b42318;--eosin-t:#fbeceb;--benin:#0b7a55;--benin-t:#e6f3ee;--warn:#8a5a14;--warn-t:#f6efe3;
+  --f-body:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body)}
+.wrap{max-width:1180px;margin:0 auto;padding:1.4rem 1.2rem 3rem}
+h1{font-size:1.9rem;margin:.6rem 0 .3rem}
+.intro{color:var(--soft);max-width:700px;margin:0 0 1.2rem}
+.grille{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:1.2rem;align-items:start}
+@media (max-width:860px){.grille{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.2rem;min-width:0;box-shadow:0 1px 2px rgba(20,40,50,.04)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .9rem var(--f-body);padding:.55rem .9rem;border-radius:14px;cursor:pointer}
+.btn:hover{border-color:var(--hema)}
+.btn[aria-pressed="true"]{border-color:var(--hema);box-shadow:inset 0 0 0 1px var(--hema)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--hema);outline-offset:2px}
+.btn.primary{background:var(--hema);border-color:var(--hema);color:#fff}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.note{font-size:.84rem;color:var(--mute);margin:.5rem 0 0}
+.alerte{margin:.7rem 0;padding:.6rem .8rem;border-radius:12px;background:var(--warn-t);font-size:.9rem}
+details{margin-top:1rem} summary{cursor:pointer;font-weight:600;color:var(--soft)}
+.champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem .7rem;margin-top:.7rem;max-height:360px;overflow:auto;padding-right:.3rem}
+.champs label{font-size:.76rem;color:var(--soft);display:block}
+.champs input{width:100%;font:.85rem var(--f-mono);padding:.35rem .45rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.vide{padding:2.4rem 1rem;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px}
+.aide{border-top:1px solid var(--line);margin-top:1.2rem;padding-top:1rem}
+.aide h2{font-size:1.05rem;margin:0 0 .4rem}
+.aide p{font-size:.84rem;color:var(--mute);margin:.35rem 0}
+.aide b{color:var(--soft)}
+
+/* en-tête Nucleo */
+header.nucleo{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header.nucleo .top{max-width:1180px;margin:0 auto;padding:.65rem 1.2rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+header.nucleo .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.3rem;color:var(--ink);text-decoration:none;margin-right:auto}
+header.nucleo .brand svg{width:32px;height:32px}
+header.nucleo nav{display:flex;gap:.2rem;flex-wrap:wrap}
+header.nucleo nav a{display:flex;align-items:center;gap:.45rem;padding:.6rem .85rem;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500;font-size:.98rem}
+header.nucleo nav a:hover{background:var(--lift)}
+header.nucleo nav a[aria-current="page"]{background:var(--hema-t);color:var(--hema)}
+header.nucleo nav svg{width:18px;height:18px;flex:none}
+.etat{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .8rem;border-radius:999px;font-size:.88rem;background:var(--lift);color:var(--mute)}
+.etat::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.etat.ok{background:var(--benin-t);color:var(--benin)} .etat.ko{background:var(--eosin-t);color:var(--eosin)}
+.etape{display:flex;align-items:center;gap:.7rem;font-weight:700;font-size:1.12rem;margin:0 0 .9rem}
+.etape .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--hema);color:#fff;font-size:.95rem;flex:none}
+
+/* verdict */
+.verdict{display:flex;gap:1rem;align-items:flex-start;border:1px solid;border-radius:16px;padding:1.1rem 1.2rem}
+.verdict .rond{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.4rem;font-weight:700;flex:none}
+.verdict h2{margin:.35rem 0 .4rem;font-size:1.45rem}
+.verdict ul{margin:0;padding-left:1.1rem} .verdict li{margin:.25rem 0;font-size:.95rem}
+.verdict.fiable{background:var(--benin-t);border-color:#a9d6c4} .verdict.fiable .rond{background:var(--benin)}
+.verdict.prudence{background:var(--warn-t);border-color:#e6cfa4} .verdict.prudence .rond{background:var(--warn)}
+.verdict.peu_fiable{background:var(--eosin-t);border-color:#efb7b1} .verdict.peu_fiable .rond{background:var(--eosin)}
+section.bloc{border-top:1px solid var(--line);margin-top:1.1rem;padding-top:1rem}
+section.bloc h3{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0 0 .3rem;font-size:1.1rem}
+.puce{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-size:.78rem;font-weight:600}
+.puce.vert{background:var(--benin-t);color:var(--benin)} .puce.rouge{background:var(--eosin-t);color:var(--eosin)} .puce.beige{background:var(--warn-t);color:var(--warn)}
+.regles{display:grid;gap:.3rem;margin:.6rem 0}
+.regle{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) 3.6rem 3.8rem;gap:.6rem;align-items:center;font-size:.88rem}
+.regle .nom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.axe{position:relative;height:12px;background:var(--lift);border-radius:4px}
+.axe::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--mute)}
+.axe span{position:absolute;top:0;bottom:0;border-radius:3px}
+.mono{font-family:var(--f-mono);font-size:.8rem;text-align:right}
+.regle .puce{text-align:center}
+.jauge{position:relative;height:14px;border-radius:7px;margin:.9rem 0 .3rem;
+  background:linear-gradient(90deg,var(--eosin-t) 0 20%,var(--warn-t) 20% 50%,var(--benin-t) 50% 100%)}
+.jauge i{position:absolute;top:-5px;width:4px;height:24px;border-radius:2px;background:var(--ink);transform:translateX(-50%)}
+.graduations{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mute)}
+.preuve{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) auto;gap:.8rem;align-items:center;background:var(--lift);border-radius:12px;padding:.6rem .8rem;margin:.45rem 0;font-size:.88rem}
+.preuve.ensemble{background:var(--surface);border:1px dashed var(--line)}
+.preuve .sous{color:var(--mute);font-size:.8rem}
+.preuve .mono{text-align:left;color:var(--soft)}
+@media (max-width:560px){.regle{grid-template-columns:minmax(0,1fr) 3.6rem}.regle .axe,.regle .mono{display:none}.preuve{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nucleo"><div class="top">
+  <a class="brand" href="/" aria-label="Nucleo, accueil">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--hema)"/><circle cx="16" cy="16" r="8" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="16" cy="16" r="3.2" fill="#fff"/></svg>
+    <span>Nucleo</span></a>
+  <nav aria-label="Sections">
+    <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Prédire</a>
+    <a href="/#modele"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Méthode des auteurs</a>
+    <a href="/#notre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18h4"/></svg>Notre méthodologie</a>
+    <a href="/deux-modes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M14 20c0-2.4 1.3-4 3-4s3 1.6 3 4"/></svg>Médecin / Patiente</a>
+    <a href="/lime-qualite" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Contrôle LIME</a>
+    <a href="/#projet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Le projet</a>
+  </nav>
+  <span class="etat" id="etat">connexion…</span>
+</div></header>
+<main class="wrap">
+  <h1>Contrôle qualité de LIME</h1>
+  <p class="intro">LIME tire des patientes voisines au hasard et imite le réseau par un petit modèle simple. Cette page vérifie, patiente par patiente, si son explication est stable, fidèle au réseau, et confirmée par le vrai réseau.</p>
+
+  <div class="grille">
+    <div class="card">
+      <div class="etape"><span class="num">1</span>Choisir une patiente</div>
+      <p class="note">Patientes réelles du jeu de test (jamais vues pendant l'entraînement).</p>
+      <div class="row" style="margin-top:.7rem">
+        <button class="btn" type="button" data-cas="benin" aria-pressed="false">Exemple bénin</button>
+        <button class="btn" type="button" data-cas="malin" aria-pressed="false">Exemple malin</button>
+        <button class="btn" type="button" data-cas="hasard" aria-pressed="false">Cas au hasard</button>
+      </div>
+      <p class="note" id="origine"></p>
+      <details>
+        <summary>Voir ou modifier les 30 mesures</summary>
+        <div class="champs" id="champs"></div>
+        <button class="btn primary" type="button" id="recalculer" style="margin-top:.8rem">Contrôler ces valeurs</button>
+      </details>
+      <div class="aide">
+        <h2>Les 3 vérifications</h2>
+        <p><b>Stabilité</b> : LIME relancé 10 fois avec des graines différentes ; une règle est stable si elle revient au moins 9 fois sur 10, toujours dans le même sens.</p>
+        <p><b>Fidélité</b> : le R² dit si le petit modèle de LIME imite bien le réseau (1 = parfait, 0 = mauvais).</p>
+        <p><b>Preuve par le réseau</b> : on remet chaque mesure citée à une valeur typique (médiane d'entraînement) et on demande au vrai réseau si son score bouge dans le sens annoncé par LIME.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="etape"><span class="num">2</span>Résultat du contrôle</div>
+      <div id="vue" aria-live="polite"><div class="vide">Choisissez une patiente à gauche.</div></div>
+    </div>
+  </div>
+</main>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const nf = (v, d = 1) => Number(v).toLocaleString("fr-FR", {minimumFractionDigits: d, maximumFractionDigits: d});
+const sg = (v, d = 2) => (v >= 0 ? "+" : "−") + nf(Math.abs(v), d);
+const nb = v => { const a = Math.abs(v); return Number(v).toLocaleString("fr-FR", {maximumFractionDigits: a >= 100 ? 1 : a >= 1 ? 2 : 4}); };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function api(chemin, corps) {
+  const r = await fetch(chemin, corps ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(corps)} : {});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.erreur || ("Erreur " + r.status));
+  return d;
+}
+(async () => {
+  const e = $("#etat");
+  try { const r = await fetch("/api/sante"); e.className = "etat " + (r.ok ? "ok" : "ko"); e.textContent = r.ok ? "serveur connecté" : "serveur en erreur"; }
+  catch (_) { e.className = "etat ko"; e.textContent = "serveur déconnecté"; }
+})();
+
+let COLS = null;
+async function charger(type) {
+  $$("[data-cas]").forEach(b => b.setAttribute("aria-pressed", b.dataset.cas === type));
+  try {
+    const c = await api("/api/lime-qualite/cas?type=" + type);
+    COLS = c.colonnes;
+    $("#champs").innerHTML = c.colonnes.map((col, k) => `<div><label for="f-${col}">${esc(c.libelles[k])}</label><input id="f-${col}" inputmode="decimal" value="${c.valeurs[k]}"></div>`).join("");
+    $("#origine").textContent = `Patiente n° ${c.indice_wdbc} de WDBC. Diagnostic réel : ${c.realite === 1 ? "malin" : "bénin"} (caché au réseau).`;
+    await controler(c.valeurs);
+  } catch (e) { $("#vue").innerHTML = `<p class="alerte">${esc(e.message)}</p>`; }
+}
+async function controler(valeurs) {
+  $("#vue").innerHTML = `<p class="note">LIME relancé 10 fois et vérification par le réseau…</p>`;
+  try { rendre(await api("/api/lime-qualite", {valeurs})); }
+  catch (e) { $("#vue").innerHTML = `<p class="alerte">${esc(e.message)}</p>`; }
+}
+$$("[data-cas]").forEach(b => b.onclick = () => charger(b.dataset.cas));
+$("#recalculer").onclick = () => { if (COLS) { $$("[data-cas]").forEach(b => b.setAttribute("aria-pressed", false)); controler(COLS.map(c => String($("#f-" + c).value).replace(",", "."))); } };
+
+const COULEUR_VERDICT = {"confirmé": "vert", "contredit": "rouge", "sans effet": "beige"};
+const COULEUR_FIDELITE = {bon: "vert", moyen: "beige", faible: "rouge"};
+function lignePreuve(p, ensemble) {
+  return `<div class="preuve${ensemble ? " ensemble" : ""}">
+    <div><b>${esc(p.libelle)}</b>${ensemble ? "" : `<div class="sous">${nb(p.valeur)} → ${nb(p.typique)} (valeur typique)</div>`}</div>
+    <div class="mono">score ${nf(p.score_avant, 2)} → ${nf(p.score_apres, 2)} (${sg(p.ecart)})<br>probabilité ${nf(100 * p.proba_avant)} % → ${nf(100 * p.proba_apres)} %</div>
+    <span class="puce ${COULEUR_VERDICT[p.verdict]}">${esc(p.verdict)}</span></div>`;
+}
+function rendre(r) {
+  const s = r.stabilite, f = r.fidelite, max = Math.max(...s.regles.map(g => Math.abs(g.poids)), 1e-9);
+  const icone = {fiable: "✓", prudence: "!", peu_fiable: "✕"}[r.note];
+  $("#vue").innerHTML = `
+    <div class="verdict ${r.note}"><div class="rond" aria-hidden="true">${icone}</div>
+      <div><h2>${esc(r.titre)}</h2><ul>${r.phrases.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div></div>
+    <p class="note">Prédiction du réseau : <b>${esc(r.prediction.libelle)}</b>, probabilité « malin » ${nf(100 * r.prediction.proba_malin)} %.</p>
+
+    <section class="bloc"><h3>1. Stabilité <span class="puce ${s.n_stables === s.n_principales ? "vert" : s.n_stables <= 1 ? "rouge" : "beige"}">${s.n_stables}/${s.n_principales} règles principales stables</span></h3>
+      <p class="note">Les ${s.regles.length} règles de l'explication affichée (graine 0), et combien de fois chacune revient sur ${s.n_relances} relances. Rose : vers malin. Vert : vers bénin.</p>
+      <div class="regles">${s.regles.map((g, k) => {
+        const w = Math.min(50, 50 * Math.abs(g.poids) / max), pos = g.poids >= 0;
+        return `<div class="regle"><span class="nom" title="${esc(g.condition)}">${k + 1}. ${esc(g.condition)}</span>
+          <span class="axe" aria-hidden="true"><span style="${pos ? "left:50%" : "right:50%"};width:${w}%;background:${pos ? "var(--eosin)" : "var(--benin)"}"></span></span>
+          <span class="mono">${sg(g.poids)}</span>
+          <span class="puce ${g.stable ? "vert" : "rouge"}" title="revient ${g.retours} fois sur ${s.n_relances}">${g.retours}/${s.n_relances}</span></div>`; }).join("")}</div>
+      <p class="note">Les ${s.n_principales} premières règles sont les mêmes dans ${s.memes_principales} relance${s.memes_principales > 1 ? "s" : ""} sur ${s.n_relances} (l'ordre peut changer ; une règle peut aussi passer de la ${s.n_principales}<sup>e</sup> à la ${s.n_principales + 1}<sup>e</sup> place). R² entre ${nf(s.r2_min, 2)} et ${nf(s.r2_max, 2)} selon les relances.</p>
+    </section>
+
+    <section class="bloc"><h3>2. Fidélité <span class="puce ${COULEUR_FIDELITE[f.niveau]}">R² = ${nf(f.r2, 2)} : ${esc(f.niveau)}</span></h3>
+      <div class="jauge" role="img" aria-label="R² ${nf(f.r2, 2)} sur une échelle de 0 à 1"><i style="left:${Math.max(0, Math.min(1, f.r2)) * 100}%"></i></div>
+      <div class="graduations"><span>0 : faible</span><span>${nf(f.seuils.moyen, 1)} : moyen</span><span>${nf(f.seuils.bon, 1)} : bon</span><span>1 : parfait</span></div>
+      <p class="note">Le petit modèle de LIME prédit ${nf(100 * f.prediction_locale)} % pour cette patiente, le vrai réseau ${nf(100 * f.prediction_reseau)} %. Une valeur hors de 0-100 % est normale : c'est une droite qui imite le réseau, pas une probabilité.</p>
+    </section>
+
+    <section class="bloc"><h3>3. Preuve par le réseau</h3>
+      <p class="note">On remplace chaque mesure par une valeur typique et on regarde le score « malin » du vrai réseau (logit, avant softmax). On utilise ce score car la probabilité est bloquée près de 0 % ou 100 % quand le réseau est très sûr de lui. Confirmé = le score bouge dans le sens annoncé par LIME, d'au moins ${nf(r.preuve.seuil_logit, 1)}.</p>
+      ${r.preuve.mesures.map(p => lignePreuve(p, false)).join("")}
+      ${lignePreuve(r.preuve.ensemble, true)}
+    </section>
+    <p class="note">${esc(r.bibliotheque)} · ${r.reglages.voisines} voisines · ${r.reglages.regles} règles · ${r.reglages.relances} relances · ${nf(r.duree_s)} s · ${r.poids_inchanges ? "le réseau n'est jamais modifié" : "ATTENTION : poids du réseau modifiés"}.</p>`;
+}
+</script>
+</body>
+</html>

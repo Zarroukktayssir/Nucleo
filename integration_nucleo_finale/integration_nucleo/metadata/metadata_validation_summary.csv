@@ -1,0 +1,13 @@
+check,value
+unique_patient_ids,321
+unique_slide_numbers,470
+slide_rows,470
+patient_rows,321
+pap_wsis,190
+mgg_wsis,280
+patch_count_c1,33
+patch_count_c2,3706
+patch_count_c3,478
+patch_count_c4,398
+patch_count_c5,2778
+total_patch_count,7393

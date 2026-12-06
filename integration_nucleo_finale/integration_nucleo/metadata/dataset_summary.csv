@@ -1,0 +1,19 @@
+metric,value,notes
+number_of_patients,321,Unique anonymised patient_id values
+number_of_wsis,470,Unique slide_number values
+pap_wsi_count,190,Inferred from slide_number suffix P
+mgg_wsi_count,280,Inferred from slide_number suffix M
+age_min_years,12,Computed from patient_metadata.csv
+age_max_years,90,Computed from patient_metadata.csv
+age_mean_years,36.26,Computed from patient_metadata.csv
+age_median_years,34,Computed from patient_metadata.csv
+non_cancerous_patients,209,Patient-level count
+cancerous_patients,112,Patient-level count
+non_cancerous_wsis,304,Slide-level count
+cancerous_wsis,166,Slide-level count
+total_patch_count,7393,Sum across C1-C5 patch count columns
+c1_patch_count,33,Insufficient/Inadequate
+c2_patch_count,3706,Benign
+c3_patch_count,478,Atypical
+c4_patch_count,398,Suspicious for malignancy
+c5_patch_count,2778,Malignant

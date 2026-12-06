@@ -1,0 +1,18 @@
+{
+  "best_epoch": 7,
+  "best_validation_roc_auc": 0.8619254295794311,
+  "test_metrics_threshold_0_5": {
+    "loss": 0.5222553009714687,
+    "accuracy": 0.7526427061310782,
+    "sensitivity_malignant": 0.8604651162790697,
+    "specificity_benign": 0.6779964221824687,
+    "precision_malignant": 0.6491228070175439,
+    "f1_malignant": 0.74,
+    "roc_auc": 0.8547609472433702,
+    "tn": 379,
+    "fp": 180,
+    "fn": 54,
+    "tp": 333
+  },
+  "note": "Test metrics are for the patient-held-out test split; do not use them to tune the model."
+}

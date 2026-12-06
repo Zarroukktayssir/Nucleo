@@ -1,0 +1,6 @@
+yokohama_category,category_name,number_of_patients,number_of_wsis,patch_count,pap_wsi_count,mgg_wsi_count
+C1,Insufficient/Inadequate,4,9,33,3,6
+C2,Benign,194,281,3706,106,175
+C3,Atypical,11,14,478,6,8
+C4,Suspicious for malignancy,11,15,398,6,9
+C5,Malignant,101,151,2778,69,82

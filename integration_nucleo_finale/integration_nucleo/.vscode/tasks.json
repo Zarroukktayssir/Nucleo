@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Installer les bibliothèques",
+      "type": "shell",
+      "windows": {
+        "command": "python -m venv .venv && .venv\\Scripts\\python -m pip install -r requirements.txt",
+        "options": {
+          "shell": {
+            "executable": "cmd.exe",
+            "args": [
+              "/d",
+              "/c"
+            ]
+          }
+        }
+      },
+      "linux": {
+        "command": "python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt"
+      },
+      "osx": {
+        "command": "python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

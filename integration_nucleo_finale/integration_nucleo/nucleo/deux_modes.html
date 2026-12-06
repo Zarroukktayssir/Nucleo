@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mode médecin / Mode patiente</title>
+<style>
+:root{--bg:#f3f6f8;--surface:#fff;--lift:#eef3f5;--line:#dce5e9;--ink:#1c2a31;--soft:#3f525b;--mute:#62737b;
+  --hema:#12707f;--hema-t:#e2eef1;--eosin:#b42318;--eosin-t:#fbeceb;--benin:#0b7a55;--benin-t:#e6f3ee;--warn:#8a5a14;--warn-t:#f6efe3;
+  --f-body:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --f-doux:"Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body)}
+.wrap{max-width:1180px;margin:0 auto;padding:1.4rem 1.2rem 3rem}
+a.retour{color:var(--hema);font-weight:600;text-decoration:none}
+h1{font-size:1.9rem;margin:.6rem 0 .3rem}
+.intro{color:var(--soft);max-width:700px;margin:0 0 1.2rem}
+.grille{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:1.2rem;align-items:start}
+@media (max-width:860px){.grille{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.2rem;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .9rem var(--f-body);padding:.55rem .9rem;border-radius:12px;cursor:pointer}
+.btn:focus-visible,.seg button:focus-visible,input:focus-visible{outline:3px solid var(--hema);outline-offset:2px}
+.btn.primary{background:var(--hema);border-color:var(--hema);color:#fff}
+.btn:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.note{font-size:.84rem;color:var(--mute);margin:.5rem 0 0}
+.alerte{margin:.7rem 0;padding:.6rem .8rem;border-radius:10px;background:var(--warn-t);font-size:.9rem}
+details{margin-top:1rem} summary{cursor:pointer;font-weight:600;color:var(--soft)}
+.champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem .7rem;margin-top:.7rem;max-height:360px;overflow:auto;padding-right:.3rem}
+.champs label{font-size:.76rem;color:var(--soft);display:block}
+.champs input{width:100%;font:.85rem var(--f-mono);padding:.35rem .45rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--lift);border-radius:14px;padding:.25rem;margin-bottom:1rem}
+.seg button{border:0;background:none;color:var(--soft);font:600 .95rem var(--f-body);padding:.6rem;border-radius:11px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.vide{padding:2.4rem 1rem;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px}
+/* médecin */
+.tete{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:baseline}
+.tete .p{font:700 2.2rem var(--f-mono)}
+.puce{display:inline-block;padding:.2rem .65rem;border-radius:999px;font-size:.82rem;font-weight:600}
+.puce.solide{background:var(--benin-t);color:var(--benin)} .puce.fragile{background:var(--eosin-t);color:var(--eosin)} .puce.confirmer{background:var(--warn-t);color:var(--warn)}
+.synthese{background:var(--lift);border-radius:12px;padding:.75rem .9rem;margin:.8rem 0;font-size:.92rem}
+.barres{display:grid;gap:.32rem;margin:.6rem 0}
+.barre{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 4.2rem;gap:.5rem;align-items:center;font-size:.83rem}
+.barre .nom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--soft)}
+.barre .axe{position:relative;height:14px;background:var(--lift);border-radius:4px}
+.barre .axe::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--mute)}
+.barre .axe span{position:absolute;top:0;bottom:0;border-radius:3px}
+.barre .v{font-family:var(--f-mono);text-align:right;font-size:.78rem}
+.legende{display:flex;justify-content:space-between;font-size:.76rem;color:var(--mute)}
+/* patiente */
+.patiente{font-size:1.04rem}
+.patiente h2{font:600 1.45rem/1.3 var(--f-doux);margin:.2rem 0 .6rem}
+.bandeau{border-radius:14px;padding:1rem 1.1rem;margin-bottom:1rem}
+.bandeau.faible{background:var(--benin-t)} .bandeau.incertain{background:var(--warn-t)} .bandeau.eleve{background:var(--hema-t)}
+.familles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:.6rem 0 1rem}
+@media (max-width:560px){.familles{grid-template-columns:1fr}}
+.fam{border:1px solid var(--line);border-radius:14px;padding:.8rem;text-align:center}
+.fam svg{width:64px;height:64px;display:block;margin:0 auto .3rem}
+.fam b{display:block;font-size:.92rem}
+.fam .etat{display:inline-block;margin:.35rem 0;padding:.12rem .55rem;border-radius:999px;font-size:.78rem;font-weight:600}
+.fam.haut .etat{background:var(--hema-t);color:var(--hema)} .fam.bas .etat{background:var(--benin-t);color:var(--benin)} .fam.neutre .etat{background:var(--lift);color:var(--mute)}
+.fam p{margin:0;font-size:.86rem;color:var(--soft)}
+.patiente h3{font-size:1rem;margin:1rem 0 .3rem}
+.patiente ul{padding-left:1.1rem;margin:.3rem 0} .patiente li{margin:.25rem 0}
+.avert{font-size:.82rem;color:var(--mute);border-top:1px solid var(--line);margin-top:1rem;padding-top:.7rem}
+
+/* En-tête et éléments communs, au style de l'application Nucleo */
+header.nucleo{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header.nucleo .top{max-width:1180px;margin:0 auto;padding:.65rem 1.2rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+header.nucleo .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.3rem;color:var(--ink);text-decoration:none;margin-right:auto}
+header.nucleo .brand svg{width:32px;height:32px}
+header.nucleo nav{display:flex;gap:.2rem;flex-wrap:wrap}
+header.nucleo nav a{display:flex;align-items:center;gap:.45rem;padding:.6rem .85rem;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500;font-size:.98rem}
+header.nucleo nav a:hover{background:var(--lift)}
+header.nucleo nav a[aria-current="page"]{background:var(--hema-t);color:var(--hema)}
+header.nucleo nav svg{width:18px;height:18px;flex:none}
+.etat{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .8rem;border-radius:999px;font-size:.88rem;background:var(--lift);color:var(--mute)}
+.etat::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.etat.ok{background:var(--benin-t);color:var(--benin)} .etat.ko{background:var(--eosin-t);color:var(--eosin)}
+.etape{display:flex;align-items:center;gap:.7rem;font-weight:700;font-size:1.12rem;margin:0 0 .9rem}
+.etape .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--hema);color:#fff;font-size:.95rem;flex:none}
+.card{border-radius:18px!important;box-shadow:0 1px 2px rgba(20,40,50,.04)}
+.btn{border-radius:14px!important}
+.btn:hover{border-color:var(--hema)}
+.seg{background:var(--lift)!important;border-radius:14px!important}
+.seg button[aria-selected="true"]{color:var(--hema)!important}
+.alerte,.avert-beige{background:var(--warn-t)!important;color:var(--ink);border-radius:12px}
+
+.resultat{display:flex;align-items:center;gap:1rem;border-radius:16px;padding:1.1rem 1.2rem;margin-bottom:.6rem;border:1px solid}
+.resultat.b{background:var(--benin-t);border-color:#a9d6c4} .resultat.m{background:var(--eosin-t);border-color:#efb7b1}
+.resultat .rond{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.5rem;flex:none}
+.resultat.b .rond{background:var(--benin)} .resultat.m .rond{background:var(--eosin)}
+.resultat h2{margin:0;font-size:1.55rem} .resultat p{margin:.2rem 0 0;color:var(--soft)}
+.bandeau.faible{border:1px solid #a9d6c4} .bandeau.incertain{border:1px solid #e6cfa4} .bandeau.eleve{border:1px solid #b9d6dc}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nucleo"><div class="top">
+  <a class="brand" href="/" aria-label="Nucleo, accueil">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--hema)"/><circle cx="16" cy="16" r="8" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="16" cy="16" r="3.2" fill="#fff"/></svg>
+    <span>Nucleo</span></a>
+  <nav aria-label="Sections">
+    <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Prédire</a>
+    <a href="/#modele"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Méthode des auteurs</a>
+    <a href="/#notre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18h4"/></svg>Notre méthodologie</a>
+    <a href="/deux-modes" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M14 20c0-2.4 1.3-4 3-4s3 1.6 3 4"/></svg>Médecin / Patiente</a>
+    <a href="/lime-qualite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Contrôle LIME</a>
+    <a href="/#projet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Le projet</a>
+  </nav>
+  <span class="etat" id="etat">connexion…</span>
+</div></header>
+<main class="wrap">
+  <h1>Une prédiction, deux façons de l'expliquer</h1>
+  <p class="intro">La même prédiction du réseau et la même explication SHAP, racontées pour le médecin (chiffres, contributions, stabilité) ou pour la patiente (mots simples, sans jargon).</p>
+
+  <div class="grille">
+    <div class="card">
+      <div class="etape"><span class="num">1</span>Choisir une patiente</div>
+      <p class="note">Patientes réelles du jeu de test (jamais vues pendant l'entraînement).</p>
+      <div class="row" style="margin-top:.7rem">
+        <button class="btn" type="button" data-cas="benin">Exemple bénin</button>
+        <button class="btn" type="button" data-cas="malin">Exemple malin</button>
+        <button class="btn" type="button" data-cas="hasard">Cas au hasard</button>
+      </div>
+      <p class="note" id="origine"></p>
+      <details>
+        <summary>Voir ou modifier les 30 mesures</summary>
+        <div class="champs" id="champs"></div>
+        <button class="btn primary" type="button" id="recalculer" style="margin-top:.8rem">Expliquer ces valeurs</button>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="etape"><span class="num">2</span>Pour qui expliquer ?</div>
+      <div class="seg" role="tablist" aria-label="Pour qui expliquer ?">
+        <button role="tab" type="button" data-mode="medecin" aria-selected="true">Mode médecin</button>
+        <button role="tab" type="button" data-mode="patiente" aria-selected="false">Mode patiente</button>
+      </div>
+      <div id="vue"><div class="vide">Choisissez une patiente à gauche.</div></div>
+    </div>
+  </div>
+</main>
+
+<script>
+"use strict";
+
+/* pastille « serveur connecté », comme dans l'application */
+(async () => {
+  const e = document.getElementById("etat");
+  try { const r = await fetch("/api/deux-modes/cas?type=benin"); e.className = "etat " + (r.ok ? "ok" : "ko"); e.textContent = r.ok ? "serveur connecté" : "serveur en erreur"; }
+  catch (_) { e.className = "etat ko"; e.textContent = "serveur déconnecté"; }
+})();
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const nf = (v, d = 1) => Number(v).toLocaleString("fr-FR", {minimumFractionDigits: d, maximumFractionDigits: d});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtNb = v => { const a = Math.abs(v); return Number(v).toLocaleString("fr-FR", {maximumFractionDigits: a >= 100 ? 1 : a >= 1 ? 2 : 4}); };
+async function api(chemin, corps) {
+  const r = await fetch(chemin, corps ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(corps)} : {});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.erreur || ("Erreur " + r.status));
+  return d;
+}
+let MODE = "medecin", R = null, COLS = null;
+
+/* ---------- choix de la patiente ---------- */
+async function charger(type) {
+  try {
+    const c = await api("/api/deux-modes/cas?type=" + type);
+    COLS = c.colonnes;
+    $("#champs").innerHTML = c.colonnes.map((col, k) => `<div><label for="f-${col}">${esc(c.libelles[k])}</label><input id="f-${col}" inputmode="decimal" value="${c.valeurs[k]}"></div>`).join("");
+    $("#origine").textContent = `Patiente n° ${c.indice_wdbc} de WDBC. Diagnostic réel : ${c.realite === 1 ? "malin" : "bénin"} (caché au réseau).`;
+    await expliquer(c.valeurs);
+  } catch (e) { $("#vue").innerHTML = `<p class="alerte">${esc(e.message)}</p>`; }
+}
+async function expliquer(valeurs) {
+  $("#vue").innerHTML = `<p class="note">Calcul de la prédiction et de l'explication SHAP…</p>`;
+  try { R = await api("/api/deux-modes/expliquer", {valeurs}); rendre(); }
+  catch (e) { $("#vue").innerHTML = `<p class="alerte">${esc(e.message)}</p>`; }
+}
+$$("[data-cas]").forEach(b => b.onclick = () => charger(b.dataset.cas));
+$("#recalculer").onclick = () => {
+  if (!COLS) return;
+  expliquer(COLS.map(c => String($("#f-" + c).value).replace(",", ".")));
+};
+$$("[data-mode]").forEach(b => b.onclick = () => {
+  MODE = b.dataset.mode;
+  $$("[data-mode]").forEach(x => x.setAttribute("aria-selected", x === b));
+  arreterLecture();
+  if (R) rendre();
+});
+function rendre() { MODE === "medecin" ? rendreMedecin(R.medecin) : rendrePatiente(R.patiente); }
+
+/* ---------- mode médecin ---------- */
+function rendreMedecin(m) {
+  const top = m.contributions.slice(0, 10), max = Math.max(...top.map(t => Math.abs(t.contribution)), 1e-9);
+  const reste = m.contributions.slice(10).reduce((s, t) => s + t.contribution, 0);
+  const cls = m.stabilite.niveau === "solide" ? "solide" : m.stabilite.niveau === "fragile" ? "fragile" : "confirmer";
+  $("#vue").innerHTML = `
+    <div class="resultat ${m.classe === 1 ? "m" : "b"}"><div class="rond" aria-hidden="true">${m.classe === 1 ? "!" : "✓"}</div>
+      <div><h2>Prédiction : ${m.classe === 1 ? "malin" : "bénin"}</h2><p>Probabilité malin : ${nf(100 * m.probabilite)} % · bénin : ${nf(100 - 100 * m.probabilite)} %</p></div></div>
+    <span class="puce ${cls}" title="${m.stabilite.n} prédictions avec ±${nf(100 * m.stabilite.bruit, 0)} % d'erreur de mesure">Prédiction ${esc(m.stabilite.niveau)} : même résultat dans ${nf(100 * m.stabilite.part_identique, 0)} % des essais</span>
+    <div class="synthese">${esc(m.synthese)}</div>
+    <div class="legende"><span>← vers « bénin »</span><span>vers « malin » →</span></div>
+    <div class="barres">${top.map(t => {
+      const w = Math.min(50, 50 * Math.abs(t.contribution) / max), pos = t.contribution >= 0;
+      return `<div class="barre" title="${esc(t.libelle)} = ${fmtNb(t.valeur)} · médiane bénignes ${fmtNb(t.mediane_benin)} · médiane malignes ${fmtNb(t.mediane_malin)}"><span class="nom">${esc(t.libelle)}</span>
+        <span class="axe"><span style="${pos ? "left:50%" : "right:50%"};width:${w}%;background:${pos ? "var(--eosin)" : "var(--benin)"}"></span></span>
+        <span class="v">${pos ? "+" : "−"}${nf(Math.abs(100 * t.contribution))}</span></div>`; }).join("")}</div>
+    <p class="note">Les 20 autres mesures : ${reste >= 0 ? "+" : "−"}${nf(Math.abs(100 * reste))} points. Départ ${nf(100 * m.valeur_de_base)} % + contributions ${m.somme_contributions >= 0 ? "+" : "−"}${nf(Math.abs(100 * m.somme_contributions))} points = ${nf(100 * m.probabilite)} % (écart d'additivité ${m.ecart_additivite.toExponential(1)}). Méthode : ${esc(m.methode)}. Survolez une barre pour voir la valeur et les médianes par classe.</p>`;
+}
+
+/* ---------- mode patiente ---------- */
+const ICONES = {
+  taille: e => `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${e === "haut" ? 24 : 14}" fill="var(--hema-t)" stroke="var(--hema)" stroke-width="2.5"/></svg>`,
+  forme: e => `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="${e === "haut" ? "M32 8 L40 20 L56 22 L46 34 L52 52 L36 44 L24 56 L22 40 L8 36 L20 26 L16 12 Z" : "M32 10 C46 10 54 20 54 32 C54 44 46 54 32 54 C18 54 10 44 10 32 C10 20 18 10 32 10 Z"}" fill="var(--hema-t)" stroke="var(--hema)" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+  aspect: e => `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="var(--hema-t)" stroke="var(--hema)" stroke-width="2.5"/>${(e === "haut" ? [[24,24,4],[40,26,3],[30,38,5],[42,40,2.5],[22,40,2],[34,20,2]] : [[26,28,2],[38,34,2],[30,40,2]]).map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--hema)" opacity=".5"/>`).join("")}</svg>`,
+};
+const ETATS = {haut: "inhabituel", bas: "habituel", neutre: "peu d'effet"};
+function rendrePatiente(p) {
+  $("#vue").innerHTML = `<div class="patiente">
+    <div class="bandeau ${p.niveau}"><h2>${esc(p.titre)}</h2><div>${esc(p.resume)}</div></div>
+    <h3>Ce que l'analyse a regardé</h3>
+    <div class="familles">${p.familles.map(f => `<div class="fam ${f.etat}">${ICONES[f.famille](f.etat)}<b>${esc(f.titre)}</b><span class="etat">${ETATS[f.etat]}</span><p>${esc(f.phrase)}</p></div>`).join("")}</div>
+    <h3>Et maintenant ?</h3><p style="margin:.2rem 0">${esc(p.suite)}</p>
+    <h3>Questions que vous pouvez poser à votre médecin</h3>
+    <ul>${p.questions.map(q => `<li>${esc(q)}</li>`).join("")}</ul>
+    <div class="row" style="margin-top:.9rem"><button class="btn" type="button" id="ecouter">🔊 Écouter l'explication</button></div>
+    <p class="avert avert-beige" style="padding:.7rem .9rem;border-top:0">${esc(p.avertissement)}</p></div>`;
+  const b = $("#ecouter");
+  b.onclick = () => lire([p.titre + ".", p.resume, ...p.pourquoi, p.suite], b);
+}
+
+/* ---------- lecture à voix haute ----------
+   - les voix du navigateur se chargent après la page : on les attend ;
+   - Chrome et Edge coupent les textes longs : on lit phrase par phrase ;
+   - sans voix française installée, on le dit au lieu de rester muet. */
+function voixDisponibles() {
+  return new Promise(res => {
+    const v = speechSynthesis.getVoices();
+    if (v.length) return res(v);
+    let fini = false;
+    const ok = () => { if (!fini) { fini = true; res(speechSynthesis.getVoices()); } };
+    speechSynthesis.addEventListener("voiceschanged", ok, {once: true});
+    setTimeout(ok, 1500);
+  });
+}
+function messageVoix(texte) {
+  let m = $("#msg-voix");
+  if (!m) { m = document.createElement("p"); m.id = "msg-voix"; m.className = "alerte"; $("#ecouter").parentElement.after(m); }
+  m.textContent = texte;
+}
+let lectureEnCours = false, audioEnCours = null;
+function finLecture(bouton) {
+  lectureEnCours = false; audioEnCours = null;
+  bouton.disabled = false; bouton.textContent = "🔊 Écouter l'explication";
+}
+function arreterLecture() {
+  if (audioEnCours) { audioEnCours.pause(); audioEnCours = null; }
+  if ("speechSynthesis" in window && window.speechSynthesis) speechSynthesis.cancel();
+  lectureEnCours = false;
+}
+async function lire(phrases, bouton) {
+  if (lectureEnCours) { arreterLecture(); return finLecture(bouton); }     // deuxième clic : arrêter
+  const texte = phrases.join(" ");
+  lectureEnCours = true; bouton.disabled = true; bouton.textContent = "⏳ Préparation de la voix…";
+  const m = $("#msg-voix"); if (m) m.remove();
+
+  // 1) Voix fabriquée par le serveur Python (voix de Windows) : marche dans tous les navigateurs
+  try {
+    const r = await fetch("/api/deux-modes/voix", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({texte})});
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).erreur || "Erreur " + r.status);
+    const url = URL.createObjectURL(await r.blob());
+    const audio = new Audio(url);
+    audioEnCours = audio;
+    audio.onended = audio.onerror = () => { URL.revokeObjectURL(url); finLecture(bouton); };
+    await audio.play();
+    bouton.disabled = false; bouton.textContent = "⏹ Arrêter la lecture";
+    return;
+  } catch (e) {
+    audioEnCours = null;
+    if (!lectureEnCours) return finLecture(bouton);                       // arrêté pendant la préparation
+    var erreurServeur = e.message;
+  }
+
+  // 2) Secours : voix du navigateur
+  if (!("speechSynthesis" in window) || !window.speechSynthesis) {
+    finLecture(bouton);
+    return messageVoix("La voix n'a pas pu être lue. Serveur : " + erreurServeur + " — et ce navigateur ne sait pas lire à voix haute.");
+  }
+  const voix = await voixDisponibles();
+  const fr = voix.find(v => v.lang && v.lang.toLowerCase().startsWith("fr"));
+  if (!voix.length) { finLecture(bouton); return messageVoix("La voix n'a pas pu être lue. Serveur : " + erreurServeur); }
+  speechSynthesis.cancel();
+  await new Promise(r => setTimeout(r, 120));
+  const morceaux = texte.split(/(?<=[.!?])\s+/).filter(t => t.trim());
+  bouton.disabled = false; bouton.textContent = "⏹ Arrêter la lecture";
+  morceaux.forEach((t, k) => {
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = "fr-FR"; u.rate = 0.95; if (fr) u.voice = fr;
+    if (k === morceaux.length - 1) u.onend = u.onerror = () => finLecture(bouton);
+    speechSynthesis.speak(u);
+  });
+  speechSynthesis.resume();
+}
+</script>
+</body>
+</html>

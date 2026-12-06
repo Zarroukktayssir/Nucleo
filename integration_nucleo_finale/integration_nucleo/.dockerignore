@@ -1,0 +1,12 @@
+.venv
+venv
+**/__pycache__
+*.pyc
+.git
+.vscode
+.claude
+tests
+docs
+*.bat
+*.sh
+*.md

@@ -1,0 +1,322 @@
+patient_id,study_site,age_years,age_group,gender,diagnosis_group,yokohama_category,yokohama_category_name,cytology_report,number_of_wsis,pap_wsi_count,mgg_wsi_count,patch_count_c1,patch_count_c2,patch_count_c3,patch_count_c4,patch_count_c5,total_patch_count
+02B020524,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",42,40-49,Female,Cancerous,C5,Malignant,Carcinoma Breast,1,0,1,0,0,0,3,18,21
+02B025824,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",32,30-39,Female,Cancerous,C5,Malignant,Carcinoma Breast,1,0,1,0,0,0,0,18,18
+02B026824,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",50,50-59,Female,Cancerous,C5,Malignant,Carcinoma Breast,1,0,1,0,0,0,1,25,26
+02B041124,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",41,40-49,Female,Cancerous,C5,Malignant,Malignant,1,0,1,0,0,0,0,5,5
+02B043624,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",40,40-49,Female,Cancerous,C5,Malignant,Carcinoma Breast,1,0,1,0,0,0,0,11,11
+02B066924,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",60,60-69,Female,Cancerous,C5,Malignant,Carcinoma Breast,1,0,1,0,0,0,7,28,35
+02B085524,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",30,30-39,Female,Cancerous,C5,Malignant,Carcinoma Breast,1,1,0,0,0,0,2,7,9
+02B116824,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",61,60-69,Female,Cancerous,C5,Malignant,Malignant,1,0,1,0,0,0,0,13,13
+02B121424,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",38,30-39,Female,Cancerous,C5,Malignant,Carcinoma Breast,1,0,1,0,0,0,0,18,18
+02B121524,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",74,70-79,Female,Cancerous,C5,Malignant,Carcinoma Breast,1,0,1,0,0,0,0,25,25
+02B203124,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",29,20-29,Female,Non Cancerous,C2,Benign,Benign Proliferative Lesion,1,0,1,0,16,2,0,0,18
+02B205924,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",41,40-49,Female,Cancerous,C5,Malignant,"""Suggestive of Carcinoma Breast""",1,0,1,0,0,0,2,10,12
+02B207324,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",23,20-29,Female,Non Cancerous,C2,Benign,Benign Proliferative Lesion,1,0,1,0,9,7,0,0,16
+02B207424,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",43,40-49,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,16,9,0,0,25
+02B210124,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",38,30-39,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,9,0,0,0,9
+02B210524,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",19,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,15,0,0,0,15
+02B211424,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",47,40-49,Female,Non Cancerous,C2,Benign,Benign Mammary Lesion with Cystic Changes,1,0,1,0,6,0,0,0,6
+02B211724,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",33,30-39,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,14,1,0,0,15
+02B212124,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",29,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,5,0,0,0,5
+02B212824,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",60,60-69,Female,Cancerous,C5,Malignant,Suggestive of Carcinoma Breast,2,1,1,0,0,0,6,24,30
+02B213024,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",30,30-39,Female,Non Cancerous,C2,Benign,Benign Cystic Lesion,1,0,1,0,9,0,0,0,9
+02B213424,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",53,50-59,Female,Cancerous,C5,Malignant,Suggestive of Carcinoma Breast,1,0,1,0,0,0,1,10,11
+02B213524,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",19,<20,Female,Non Cancerous,C2,Benign,Benign Mammary Lesion with Cystic Changes,1,0,1,0,13,0,0,0,13
+02B217024,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",39,30-39,Female,Non Cancerous,C2,Benign,Benign Mammary Lesion with Cystic Changes,2,1,1,0,27,1,0,0,28
+02B219824,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",30,30-39,Female,Non Cancerous,C2,Benign,Benign Mammary Lesion with Cystic Changes,1,1,0,0,14,1,0,0,15
+02B225024,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",76,70-79,Female,Non Cancerous,C2,Benign,Benign Mammary Lesion with Cystic Changes,1,0,1,0,4,0,0,0,4
+02B225324,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",62,60-69,Female,Cancerous,C5,Malignant,Suggestive of Carcinoma Breast,1,0,1,0,0,0,3,10,13
+02B227324,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",20,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,8,0,0,0,8
+02B227924,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",36,30-39,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,0,2,0,15,0,0,0,15
+02B229624,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",18,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,12,0,0,0,12
+02B229824,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",40,40-49,Female,Non Cancerous,C3,Atypical,Moderate Atypia,1,0,1,0,6,17,4,0,27
+02B230024,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",15,<20,Female,Non Cancerous,C2,Benign,Benign Mammary Lesion,1,0,1,0,3,0,0,0,3
+02B230924,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",34,30-39,Female,Non Cancerous,C2,Benign,Benign Mammary Lesion,1,0,1,0,3,2,0,0,5
+02B231824,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",35,30-39,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,11,0,0,0,11
+02B232924,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",60,60-69,Female,Cancerous,C5,Malignant,Suggestive Carcinoma of Breast,2,0,2,0,0,0,4,24,28
+02B233324,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",33,30-39,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,0,2,0,44,5,0,0,49
+02B236324,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",23,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,24,1,0,0,25
+02B236424,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",43,40-49,Female,Non Cancerous,C2,Benign,Benign Mammary Lesion,1,0,1,0,6,0,0,0,6
+02B236524,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",37,30-39,Female,Non Cancerous,C2,Benign,Benign Proliferative Lesion,1,0,1,0,14,1,0,0,15
+02B243724,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",23,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,10,2,0,0,12
+02B249424,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",45,40-49,Female,Cancerous,C5,Malignant,Carcinoma Breast,1,0,1,0,0,0,1,29,30
+02B250124,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",18,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,21,0,0,0,21
+02B250824,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",20,20-29,Female,Non Cancerous,C2,Benign,Benign Proliferative lesion,1,1,0,0,4,1,0,0,5
+02B251324,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",22,20-29,Female,Non Cancerous,C2,Benign,Benign Proliferative lesion,1,0,1,0,8,0,0,0,8
+02B253424,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",45,40-49,Female,Cancerous,C5,Malignant,Suggestive of Carcinoma Breast,1,0,1,0,0,0,2,20,22
+02B255624,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",26,20-29,Female,Non Cancerous,C2,Benign,Benign Breast Lesion,1,0,1,0,1,0,0,0,1
+02B258024,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",24,20-29,Female,Non Cancerous,C2,Benign,Benign Breast Lesion,1,0,1,0,27,0,0,0,27
+02B259824,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",25,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,20,0,0,0,20
+02B264524,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",23,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,12,0,0,0,12
+02B264824,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",28,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,10,0,0,0,10
+02B265324,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",18,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,20,0,0,0,20
+02B265924,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",18,<20,Female,Non Cancerous,C2,Benign,Benign Mammary Lesion,1,0,1,0,15,0,0,0,15
+02B267124,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",42,40-49,Female,Cancerous,C5,Malignant,Ductal Carcinoma Breast,1,0,1,0,0,1,5,10,16
+02B270423,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",35,30-39,Female,Non Cancerous,C3,Atypical,ATYPIA,1,1,0,0,0,28,1,0,29
+02B270824,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",46,40-49,Female,Cancerous,C5,Malignant,Carcinoma Breast,1,0,1,0,0,0,5,13,18
+02B271624,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",39,30-39,Female,Non Cancerous,C2,Benign,Benign Mammary Lesion,2,0,2,0,28,3,0,0,31
+02B273223,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",52,50-59,Female,Cancerous,C5,Malignant,Suggestive for malignancy,1,1,0,0,0,0,2,15,17
+02B274324,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",34,30-39,Female,Non Cancerous,C2,Benign,Benign Mammary Lesion,1,0,1,0,12,2,0,0,14
+02B274624,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",70,70-79,Female,Cancerous,C5,Malignant,Carcinoma Breast,1,0,1,0,0,1,7,16,24
+02B276524,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",51,50-59,Female,Cancerous,C5,Malignant,Carcinoma Breast,2,1,1,0,0,0,1,26,27
+02B280424,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",22,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,8,2,0,0,10
+02B299424,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",50,50-59,Female,Cancerous,C5,Malignant,Carcinoma Breast,1,1,0,0,0,0,0,17,17
+02B301124,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",40,40-49,Female,Cancerous,C5,Malignant,Ductal Carcinoma Breast,1,1,0,0,0,0,0,16,16
+02B305524,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",12,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,6,0,0,0,6
+02B307524,"Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences,Rohtak",74,70-79,Female,Cancerous,C5,Malignant,Carcinoma Breast,1,1,0,0,0,0,1,21,22
+03B001825,"Government Institute of Medical Sciences,Noida",17,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,0,2,0,53,2,0,0,55
+03B003625,"Government Institute of Medical Sciences,Noida",18,<20,Female,Non Cancerous,C2,Benign,Benign Fibroepithelial Lesion,2,1,1,0,37,1,0,0,38
+03B004425,"Government Institute of Medical Sciences,Noida",32,30-39,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,0,2,0,24,2,0,0,26
+03B004725,"Government Institute of Medical Sciences,Noida",45,40-49,Female,Cancerous,C5,Malignant,"Malignant cytology, carcinoma",2,1,1,0,0,0,1,40,41
+03B008925,"Government Institute of Medical Sciences,Noida",29,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,8,17,0,0,25
+03B009125,"Government Institute of Medical Sciences,Noida",18,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,17,0,0,0,17
+03B009725,"Government Institute of Medical Sciences,Noida",45,40-49,Female,Cancerous,C5,Malignant,Ductal Carcinoma,2,1,1,0,0,0,0,48,48
+03B018424,"Government Institute of Medical Sciences,Noida",48,40-49,Female,Cancerous,C5,Malignant,Ductal Carcinoma,1,0,1,0,0,0,0,12,12
+03B027324,"Government Institute of Medical Sciences,Noida",45,40-49,Female,Cancerous,C5,Malignant,IDC,1,0,1,0,0,0,1,16,17
+03B032124,"Government Institute of Medical Sciences,Noida",48,40-49,Female,Cancerous,C5,Malignant,Ductal Carcinoma,1,0,1,0,0,0,0,20,20
+03B047224,"Government Institute of Medical Sciences,Noida",27,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,19,0,0,0,19
+03B049924,"Government Institute of Medical Sciences,Noida",20,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,23,1,0,0,24
+03B051324,"Government Institute of Medical Sciences,Noida",17,<20,Female,Non Cancerous,C2,Benign,Benign Breast Lesion,2,0,2,0,44,0,0,0,44
+03B052524,"Government Institute of Medical Sciences,Noida",40,40-49,Female,Cancerous,C5,Malignant,IDC,1,1,0,0,15,3,0,0,18
+03B075324,"Government Institute of Medical Sciences,Noida",27,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,18,0,0,0,18
+03B078224,"Government Institute of Medical Sciences,Noida",52,50-59,Female,Cancerous,C5,Malignant,Ductal Carcinoma,1,0,1,0,0,0,0,23,23
+03B079224,"Government Institute of Medical Sciences,Noida",30,30-39,Female,Cancerous,C5,Malignant,Ductal Carcinoma,1,0,1,0,0,0,0,22,22
+03B093324,"Government Institute of Medical Sciences,Noida",22,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,41,0,0,0,41
+03B113024,"Government Institute of Medical Sciences,Noida",25,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,15,0,0,0,15
+03B117524,"Government Institute of Medical Sciences,Noida",24,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,0,2,0,14,2,0,0,16
+03B117824,"Government Institute of Medical Sciences,Noida",13,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,3,1,2,0,56,3,0,0,59
+03B118124,"Government Institute of Medical Sciences,Noida",17,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,20,0,0,0,20
+03B119124,"Government Institute of Medical Sciences,Noida",32,30-39,Female,Non Cancerous,C2,Benign,Fibroadenoma,3,1,2,0,41,1,0,0,42
+03B121324,"Government Institute of Medical Sciences,Noida",14,<20,Female,Non Cancerous,C3,Atypical,Atypia,1,0,1,0,0,29,0,0,29
+03B121524,"Government Institute of Medical Sciences,Noida",31,30-39,Female,Cancerous,C5,Malignant,Ductal Carcinoma,1,0,1,0,0,0,0,19,19
+03B122424,"Government Institute of Medical Sciences,Noida",50,50-59,Female,Cancerous,C5,Malignant,Malignancy,2,0,2,0,0,0,0,21,21
+03B123624,"Government Institute of Medical Sciences,Noida",13,<20,Female,Cancerous,C5,Malignant,Malignancy,1,0,1,0,0,0,0,24,24
+03B126024,"Government Institute of Medical Sciences,Noida",74,70-79,Female,Cancerous,C5,Malignant,Malignancy,1,1,0,0,0,0,0,15,15
+03B130524,"Government Institute of Medical Sciences,Noida",27,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,31,2,0,0,33
+03B133624,"Government Institute of Medical Sciences,Noida",25,20-29,Female,Non Cancerous,C2,Benign,Benign Prolifirative Breast Disease,2,1,1,0,30,2,0,0,32
+03B134024,"Government Institute of Medical Sciences,Noida",34,30-39,Female,Non Cancerous,C2,Benign,Benign Prolifirative Breast Disease,1,0,1,0,17,0,0,0,17
+03B134924,"Government Institute of Medical Sciences,Noida",49,40-49,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,20,0,0,0,20
+03B135624,"Government Institute of Medical Sciences,Noida",18,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,2,0,0,0,2
+03B136124,"Government Institute of Medical Sciences,Noida",75,70-79,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,0,2,0,25,1,0,0,26
+03B137724,"Government Institute of Medical Sciences,Noida",36,30-39,Female,Cancerous,C4,Suspicious for malignancy,Suspicious for low grade to Borderline Phyllodes tumor,1,0,1,0,0,4,18,0,22
+04B215924,"Lokmanya Tilak MMC, Mumbai",54,50-59,Female,Cancerous,C5,Malignant,IDC NOS,1,1,0,0,0,0,0,34,34
+04B298724,"Lokmanya Tilak MMC, Mumbai",14,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,24,2,0,0,26
+06B006125,"Regional Institute of Medical Sciences, Imphal",17,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,1,0,0,0,0,1
+06B007825,"Regional Institute of Medical Sciences, Imphal",48,40-49,Female,Non Cancerous,C2,Benign,Inflammatory lesion,1,0,1,1,0,0,0,0,1
+06B008425,"Regional Institute of Medical Sciences, Imphal",40,40-49,Female,Non Cancerous,C2,Benign,Inflammatory lesion,1,0,1,1,0,0,0,0,1
+06B008925,"Regional Institute of Medical Sciences, Imphal",38,30-39,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,20,0,0,0,20
+06B009425,"Regional Institute of Medical Sciences, Imphal",37,30-39,Female,Cancerous,C5,Malignant,Malignant,2,1,1,0,0,9,3,18,30
+06B026224,"Regional Institute of Medical Sciences, Imphal",27,20-29,Female,Non Cancerous,C2,Benign,Benign Proliferative Breast Lesion,1,1,0,8,6,1,0,0,15
+06B026525,"Regional Institute of Medical Sciences, Imphal",45,40-49,Female,Cancerous,C5,Malignant,Ductal carcinoma,1,0,1,0,0,0,0,15,15
+06B026925,"Regional Institute of Medical Sciences, Imphal",42,40-49,Female,Cancerous,C5,Malignant,Invasive ductal carcinoma,1,0,1,0,0,0,0,20,20
+06B032325,"Regional Institute of Medical Sciences, Imphal",20,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,16,3,0,0,19
+06B034225,"Regional Institute of Medical Sciences, Imphal",48,40-49,Female,Non Cancerous,C2,Benign,Lipoma,1,0,1,0,6,0,0,0,6
+06B035325,"Regional Institute of Medical Sciences, Imphal",28,20-29,Female,Non Cancerous,C2,Benign,Acute mastitis,2,1,1,0,13,0,0,0,13
+06B036124,"Regional Institute of Medical Sciences, Imphal",90,80+,Female,Cancerous,C5,Malignant,Ductal Carcinoma,1,1,0,0,0,0,0,22,22
+06B036925,"Regional Institute of Medical Sciences, Imphal",17,<20,Female,Non Cancerous,C2,Benign,Epithelial hyperplasia,2,1,1,6,21,0,0,0,27
+06B039625,"Regional Institute of Medical Sciences, Imphal",26,20-29,Female,Non Cancerous,C2,Benign,Lactational changes,1,1,0,0,2,14,0,0,16
+06B051825,"Regional Institute of Medical Sciences, Imphal",30,30-39,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,17,3,0,0,20
+06B054225,"Regional Institute of Medical Sciences, Imphal",27,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,17,3,0,0,20
+06B057725,"Regional Institute of Medical Sciences, Imphal",20,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,32,1,0,0,33
+06B063724,"Regional Institute of Medical Sciences, Imphal",42,40-49,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,12,0,0,0,12
+06B155424,"Regional Institute of Medical Sciences, Imphal",21,20-29,Female,Non Cancerous,C2,Benign,Epithelial Hyperplasia,1,0,1,0,4,2,0,0,6
+06B156124,"Regional Institute of Medical Sciences, Imphal",30,30-39,Female,Non Cancerous,C2,Benign,Epithelial Hyperplasia,1,1,0,0,25,0,0,0,25
+06B159724,"Regional Institute of Medical Sciences, Imphal",17,<20,Female,Non Cancerous,C2,Benign,Epithelial Hyperplasia,1,1,0,0,17,0,0,0,17
+06B163524,"Regional Institute of Medical Sciences, Imphal",37,30-39,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,2,0,0,0,2
+06B170324,"Regional Institute of Medical Sciences, Imphal",24,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,1,3,0,0,4
+06B177224,"Regional Institute of Medical Sciences, Imphal",34,30-39,Female,Non Cancerous,C2,Benign,Fibrocystic Change,1,1,0,0,34,0,0,0,34
+06B208424,"Regional Institute of Medical Sciences, Imphal",48,40-49,Female,Non Cancerous,C2,Benign,Fibrocystic Change,1,0,1,0,24,0,0,0,24
+06B212125,"Regional Institute of Medical Sciences, Imphal",69,60-69,Female,Cancerous,C5,Malignant,Invasive Breast Carcinoma,4,2,2,0,0,0,0,83,83
+06B212425,"Regional Institute of Medical Sciences, Imphal",24,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,24,6,0,0,30
+06B212725,"Regional Institute of Medical Sciences, Imphal",24,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,20,0,0,0,20
+06B214325,"Regional Institute of Medical Sciences, Imphal",15,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,45,0,0,0,45
+06B215925,"Regional Institute of Medical Sciences, Imphal",44,40-49,Female,Non Cancerous,C2,Benign,Benign Cystic lesion,1,0,1,0,8,0,0,0,8
+06B216625,"Regional Institute of Medical Sciences, Imphal",21,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,33,0,0,0,33
+06B219725,"Regional Institute of Medical Sciences, Imphal",62,60-69,Female,Cancerous,C5,Malignant,Breast carcinoma cytomorphologically favouring Mucinous Carcinoma,2,0,2,0,0,0,0,67,67
+06B220525,"Regional Institute of Medical Sciences, Imphal",36,30-39,Female,Non Cancerous,C1,Insufficient/Inadequate,No evidence of malignancy noted,1,0,1,1,0,0,0,0,1
+06B222625,"Regional Institute of Medical Sciences, Imphal",26,20-29,Female,Non Cancerous,C2,Benign,Benign Breast lesion,1,0,1,0,11,0,0,0,11
+06B223125,"Regional Institute of Medical Sciences, Imphal",29,20-29,Female,Non Cancerous,C2,Benign,Benign,2,1,1,0,0,0,0,0,0
+06B223825,"Regional Institute of Medical Sciences, Imphal",20,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma with cystic change,1,0,1,0,4,0,0,0,4
+06B227125,"Regional Institute of Medical Sciences, Imphal",38,30-39,Female,Non Cancerous,C2,Benign,Benign proliferative breast lesion,1,0,1,0,0,9,0,0,9
+06B228825,"Regional Institute of Medical Sciences, Imphal",30,30-39,Female,Non Cancerous,C2,Benign,Organising inflammatory lesions (Mastitis),2,1,1,0,25,1,0,0,26
+06B230425,"Regional Institute of Medical Sciences, Imphal",27,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,21,0,0,0,21
+06B230525,"Regional Institute of Medical Sciences, Imphal",24,20-29,Female,Non Cancerous,C2,Benign,Benign breast lesion,2,1,1,1,0,0,0,0,1
+06B232025,"Regional Institute of Medical Sciences, Imphal",22,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,36,3,0,0,39
+06B232125,"Regional Institute of Medical Sciences, Imphal",16,<20,Female,Non Cancerous,C2,Benign,Proliferative breast disease,1,0,1,0,3,3,0,0,6
+06B232525,"Regional Institute of Medical Sciences, Imphal",46,40-49,Female,Cancerous,C5,Malignant,Malignancy,1,0,1,0,0,0,0,9,9
+06B234425,"Regional Institute of Medical Sciences, Imphal",49,40-49,Female,Non Cancerous,C3,Atypical,Proliferative breast lesion with atypia,2,1,1,0,20,9,2,0,31
+06B234625,"Regional Institute of Medical Sciences, Imphal",23,20-29,Female,Non Cancerous,C1,Insufficient/Inadequate,Normal,2,1,1,0,0,0,20,0,20
+06B237725,"Regional Institute of Medical Sciences, Imphal",28,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,1,0,0,0,0,1
+06B239125,"Regional Institute of Medical Sciences, Imphal",20,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,0,2,0,27,0,0,0,27
+06B239225,"Regional Institute of Medical Sciences, Imphal",18,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,16,2,0,0,18
+06B241925,"Regional Institute of Medical Sciences, Imphal",47,40-49,Female,Non Cancerous,C2,Benign,Proliferative breast disease,4,2,2,0,8,7,0,0,15
+06B242525,"Regional Institute of Medical Sciences, Imphal",50,50-59,Female,Non Cancerous,C2,Benign,Benign Proliferative breast lesion,2,1,1,0,2,0,0,0,2
+06B244325,"Regional Institute of Medical Sciences, Imphal",34,30-39,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,12,0,0,0,12
+06B245724,"Regional Institute of Medical Sciences, Imphal",42,40-49,Female,Cancerous,C5,Malignant,Malignant,1,1,0,0,0,0,1,26,27
+06B247325,"Regional Institute of Medical Sciences, Imphal",15,<20,Female,Non Cancerous,C2,Benign,Benign proliferative breast lesion,1,0,1,1,1,0,0,0,2
+06B249125,"Regional Institute of Medical Sciences, Imphal",46,40-49,Female,Non Cancerous,C3,Atypical,Proliferative breast lesion with atypia,1,0,1,0,14,1,0,0,15
+06B249325,"Regional Institute of Medical Sciences, Imphal",43,40-49,Female,Non Cancerous,C2,Benign,Fibrocystic disease of breast,2,0,2,0,0,0,0,0,0
+06B249625,"Regional Institute of Medical Sciences, Imphal",18,<20,Female,Non Cancerous,C2,Benign,Benign proliferative breast lesion,2,1,1,0,6,15,0,0,21
+06B250325,"Regional Institute of Medical Sciences, Imphal",52,50-59,Female,Cancerous,C4,Suspicious for malignancy,Suspicious for Malignancy,4,2,2,1,0,32,11,0,44
+06B251625,"Regional Institute of Medical Sciences, Imphal",53,50-59,Female,Cancerous,C4,Suspicious for malignancy,Suspicious for malignancy,1,0,1,0,0,7,55,0,62
+06B252925,"Regional Institute of Medical Sciences, Imphal",50,50-59,Female,Non Cancerous,C2,Benign,Proliferative breast disease,2,1,1,0,66,0,0,0,66
+06B349525,"Regional Institute of Medical Sciences, Imphal",31,30-39,Female,Non Cancerous,C2,Benign,Acute Suppurative lesion,1,0,1,0,0,0,0,0,0
+07B011623,"Rajendra Institute of Medical Sciences,Ranchi",20,20-29,Female,Non Cancerous,C2,Benign,Benign,2,1,1,0,39,0,0,0,39
+07B025524,"Rajendra Institute of Medical Sciences,Ranchi",22,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma with Cystic Changes,2,2,0,0,43,0,0,0,43
+07B026625,"Rajendra Institute of Medical Sciences,Ranchi",46,40-49,Female,Cancerous,C5,Malignant,Carcinoma,2,1,1,0,0,0,0,27,27
+07B039925,"Rajendra Institute of Medical Sciences,Ranchi",20,20-29,Female,Non Cancerous,C2,Benign,Benign,1,0,1,4,2,0,0,0,6
+07B046624,"Rajendra Institute of Medical Sciences,Ranchi",45,40-49,Female,Non Cancerous,C2,Benign,Fibroadenoma with Cystic Changes,3,1,2,0,58,1,0,0,59
+07B077525,"Rajendra Institute of Medical Sciences,Ranchi",25,20-29,Female,Non Cancerous,C2,Benign,Suggestive Fibroadenoma,3,1,2,0,27,2,0,0,29
+07B082225,"Rajendra Institute of Medical Sciences,Ranchi",48,40-49,Female,Non Cancerous,C3,Atypical,Atypical,1,0,1,1,0,0,0,0,1
+07B085424,"Rajendra Institute of Medical Sciences,Ranchi",29,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,4,0,0,0,4
+07B100324,"Rajendra Institute of Medical Sciences,Ranchi",17,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,37,2,0,0,39
+07B156424,"Rajendra Institute of Medical Sciences,Ranchi",14,<20,Female,Non Cancerous,C2,Benign,Benign,4,2,2,0,42,0,0,0,42
+07B166724,"Rajendra Institute of Medical Sciences,Ranchi",57,50-59,Female,Cancerous,C4,Suspicious for malignancy,Suspicious for Malignancy,1,1,0,0,1,6,15,0,22
+07B176624,"Rajendra Institute of Medical Sciences,Ranchi",20,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,0,0,13,0,13
+07B194625,"Rajendra Institute of Medical Sciences,Ranchi",18,<20,Female,Non Cancerous,C2,Benign,Suggestive Fibroadenoma,3,1,2,0,32,0,0,0,32
+07B2118724,"Rajendra Institute of Medical Sciences,Ranchi",28,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,9,0,0,0,9
+07B258825,"Rajendra Institute of Medical Sciences,Ranchi",42,40-49,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,0,2,0,13,19,0,0,32
+07B339025,"Rajendra Institute of Medical Sciences,Ranchi",20,20-29,Female,Non Cancerous,C3,Atypical,Atypical,2,2,0,0,18,22,0,0,40
+07B563925,"Rajendra Institute of Medical Sciences,Ranchi",22,20-29,Female,Non Cancerous,C2,Benign,Benign,2,1,1,0,33,0,0,0,33
+07B697925,"Rajendra Institute of Medical Sciences,Ranchi",70,70-79,Female,Non Cancerous,C1,Insufficient/Inadequate,Unsatisfactory,2,0,2,1,0,0,0,0,1
+07B802125,"Rajendra Institute of Medical Sciences,Ranchi",23,20-29,Female,Non Cancerous,C2,Benign,Suggestive Fibroadenoma,3,2,1,0,44,0,0,0,44
+07B842824,"Rajendra Institute of Medical Sciences,Ranchi",18,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,28,0,0,0,28
+07B852524,"Rajendra Institute of Medical Sciences,Ranchi",17,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,30,2,0,0,32
+07B852624,"Rajendra Institute of Medical Sciences,Ranchi",15,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,29,0,0,0,29
+07B859124,"Rajendra Institute of Medical Sciences,Ranchi",27,20-29,Female,Cancerous,C4,Suspicious for malignancy,Suspicious for Malignancy,1,0,1,0,0,0,14,1,15
+07B878324,"Rajendra Institute of Medical Sciences,Ranchi",39,30-39,Female,Cancerous,C5,Malignant,Carcinoma,1,1,0,0,0,0,0,7,7
+07B890324,"Rajendra Institute of Medical Sciences,Ranchi",18,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,32,0,0,0,32
+07B891224,"Rajendra Institute of Medical Sciences,Ranchi",18,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,37,0,0,0,37
+07B898023,"Rajendra Institute of Medical Sciences,Ranchi",50,50-59,Female,Cancerous,C5,Malignant,Malignant,1,0,1,0,0,0,0,2,2
+07B905524,"Rajendra Institute of Medical Sciences,Ranchi",38,30-39,Female,Non Cancerous,C2,Benign,Fibroadenoma,3,1,2,0,32,2,0,0,34
+07B909125,"Rajendra Institute of Medical Sciences,Ranchi",48,40-49,Female,Non Cancerous,C2,Benign,Benign,2,1,1,1,29,0,0,0,30
+07B935424,"Rajendra Institute of Medical Sciences,Ranchi",18,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma with myxoid changes,3,1,2,0,62,1,0,0,63
+07B938323,"Rajendra Institute of Medical Sciences,Ranchi",61,60-69,Female,Cancerous,C5,Malignant,Malignant,2,1,1,0,0,0,0,36,36
+07B945324,"Rajendra Institute of Medical Sciences,Ranchi",20,20-29,Female,Non Cancerous,C2,Benign,Benign,1,1,0,0,33,1,0,0,34
+07B946324,"Rajendra Institute of Medical Sciences,Ranchi",14,<20,Female,Non Cancerous,C2,Benign,Benign,1,0,1,0,4,0,0,0,4
+07B952324,"Rajendra Institute of Medical Sciences,Ranchi",43,40-49,Female,Cancerous,C4,Suspicious for malignancy,Suspicious for Malignancy,2,1,1,0,0,0,30,1,31
+07B970024,"Rajendra Institute of Medical Sciences,Ranchi",23,20-29,Female,Non Cancerous,C2,Benign,Benign,2,2,0,0,44,0,0,0,44
+07B979224,"Rajendra Institute of Medical Sciences,Ranchi",54,50-59,Female,Cancerous,C5,Malignant,Carcinoma,1,1,0,0,0,0,1,6,7
+07B982624,"Rajendra Institute of Medical Sciences,Ranchi",20,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma with myxoid changes,2,2,0,0,42,0,0,0,42
+07B996023,"Rajendra Institute of Medical Sciences,Ranchi",40,40-49,Female,Cancerous,C5,Malignant,Malignant,1,1,0,0,0,0,0,11,11
+07B996324,"Rajendra Institute of Medical Sciences,Ranchi",44,40-49,Female,Non Cancerous,C2,Benign,Benign,1,0,1,0,30,0,0,0,30
+07BL06624,"Rajendra Institute of Medical Sciences,Ranchi",23,20-29,Female,Non Cancerous,C2,Benign,Benign,1,1,0,0,11,1,0,0,12
+07BL46624,"Rajendra Institute of Medical Sciences,Ranchi",45,40-49,Female,Non Cancerous,C2,Benign,Fibroadenoma with Cystic Changes,1,1,0,0,1,0,0,0,1
+07BL98624,"Rajendra Institute of Medical Sciences,Ranchi",24,20-29,Female,Non Cancerous,C2,Benign,Benign,1,0,1,0,10,1,0,0,11
+07BR01424,"Rajendra Institute of Medical Sciences,Ranchi",22,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,9,0,0,0,9
+08B040124,"All India Institute of Medical Sciences, Raebareli",22,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,20,0,0,0,20
+08B062824,"All India Institute of Medical Sciences, Raebareli",19,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,0,2,16,0,18
+08B063824,"All India Institute of Medical Sciences, Raebareli",45,40-49,Female,Non Cancerous,C3,Atypical,Proliferative disease with Atypia,1,1,0,0,0,22,1,0,23
+08B226424,"All India Institute of Medical Sciences, Raebareli",20,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,25,0,0,0,25
+09B912124,"Lokmanya Tilak MMC, Mumbai",50,50-59,Female,Cancerous,C5,Malignant,Ductal Carcinoma,1,0,1,0,0,0,0,25,25
+10B010425,"Government Medical College and Hospital,Chandigarh",55,50-59,Female,Cancerous,C5,Malignant,Invasive Breast Carcinoma,2,1,1,0,0,0,0,98,98
+10B011025,"Government Medical College and Hospital,Chandigarh",22,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,30,0,0,0,30
+10B013025,"Government Medical College and Hospital,Chandigarh",22,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,45,1,0,0,46
+10B014625,"Government Medical College and Hospital,Chandigarh",40,40-49,Female,Cancerous,C5,Malignant,Invasive Breast Carcinoma,1,0,1,0,0,0,0,34,34
+10B018625,"Government Medical College and Hospital,Chandigarh",18,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,50,0,0,0,50
+10B020625,"Government Medical College and Hospital,Chandigarh",40,40-49,Female,Non Cancerous,C2,Benign,Inflammatory Lesion,2,1,1,0,2,30,1,0,33
+10B021625,"Government Medical College and Hospital,Chandigarh",24,20-29,Female,Non Cancerous,C2,Benign,Fibrocystic Change,2,1,1,0,51,2,0,0,53
+10B023925,"Government Medical College and Hospital,Chandigarh",25,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,33,0,0,0,33
+10B026925,"Government Medical College and Hospital,Chandigarh",21,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,23,0,0,0,23
+10B027125,"Government Medical College and Hospital,Chandigarh",20,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,23,0,0,0,23
+10B030525,"Government Medical College and Hospital,Chandigarh",43,40-49,Female,Cancerous,C5,Malignant,Invasive Breast Carcinoma,1,0,1,0,0,0,0,32,32
+10B030625,"Government Medical College and Hospital,Chandigarh",47,40-49,Female,Cancerous,C5,Malignant,Invasive Breast Carcinoma,2,1,1,0,0,0,0,50,50
+10B031025,"Government Medical College and Hospital,Chandigarh",24,20-29,Female,Non Cancerous,C2,Benign,Fibrocystic Change,2,1,1,0,12,1,0,0,13
+10B033124,"Government Medical College and Hospital,Chandigarh",14,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,19,0,0,0,19
+10B035525,"Government Medical College and Hospital,Chandigarh",38,30-39,Female,Cancerous,C5,Malignant,Invasive Breast Carcinoma,2,1,1,0,0,0,0,54,54
+10B038225,"Government Medical College and Hospital,Chandigarh",18,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,20,0,0,0,20
+10B050524,"Government Medical College and Hospital,Chandigarh",21,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,24,5,0,0,29
+10B066424,"Government Medical College and Hospital,Chandigarh",42,40-49,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,11,0,0,0,11
+10B072724,"Government Medical College and Hospital,Chandigarh",29,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,13,1,0,0,14
+10B074224,"Government Medical College and Hospital,Chandigarh",24,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,23,0,0,0,23
+10B079824,"Government Medical College and Hospital,Chandigarh",27,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,35,2,0,0,37
+10B089124,"Government Medical College and Hospital,Chandigarh",41,40-49,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,20,1,0,0,21
+10B188825,"Government Medical College and Hospital,Chandigarh",39,30-39,Female,Cancerous,C4,Suspicious for malignancy,Suspicious of Carcinoma,1,0,1,0,0,0,18,0,18
+10B189625,"Government Medical College and Hospital,Chandigarh",15,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,20,0,0,0,20
+10B191825,"Government Medical College and Hospital,Chandigarh",48,40-49,Female,Cancerous,C5,Malignant,Infilating Ductal Carcinoma,1,1,0,0,0,0,0,29,29
+10B216725,"Government Medical College and Hospital,Chandigarh",46,40-49,Female,Cancerous,C5,Malignant,Invasive Breast Carcinoma,2,1,1,0,0,0,2,29,31
+10B217025,"Government Medical College and Hospital,Chandigarh",21,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,14,0,0,0,14
+10B219725,"Government Medical College and Hospital,Chandigarh",26,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,44,0,0,0,44
+11B065525,"Sawai Man Singh Medical College,Jaipur",20,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,1,0,0,32,0,0,0,32
+11B119925,"Sawai Man Singh Medical College,Jaipur",39,30-39,Female,Non Cancerous,C2,Benign,Acute Infalmmatory,1,1,0,0,4,0,0,0,4
+11B154424,"Sawai Man Singh Medical College,Jaipur",36,30-39,Female,Non Cancerous,C2,Benign,Benign,1,0,1,0,0,0,0,0,0
+11B154624,"Sawai Man Singh Medical College,Jaipur",19,<20,Female,Non Cancerous,C3,Atypical,Atypical,1,0,1,0,0,10,0,0,10
+11B198425,"Sawai Man Singh Medical College,Jaipur",21,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,0,4,0,0,4
+11B223524,"Sawai Man Singh Medical College,Jaipur",73,70-79,Female,Cancerous,C5,Malignant,Malignant,1,1,0,0,0,0,0,0,0
+11B230824,"Sawai Man Singh Medical College,Jaipur",25,20-29,Female,Non Cancerous,C2,Benign,Epithelial hyperplasia,1,0,1,0,20,0,0,0,20
+11B268024,"Sawai Man Singh Medical College,Jaipur",16,<20,Female,Non Cancerous,C2,Benign,Benign,1,0,1,0,5,0,0,0,5
+11B350524,"Sawai Man Singh Medical College,Jaipur",58,50-59,Female,Cancerous,C5,Malignant,Malignant,1,0,1,0,0,0,0,1,1
+11B377024,"Sawai Man Singh Medical College,Jaipur",53,50-59,Female,Cancerous,C5,Malignant,Malignant,1,1,0,0,0,0,1,16,17
+11B384724,"Sawai Man Singh Medical College,Jaipur",65,60-69,Female,Cancerous,C5,Malignant,Malignant,1,0,1,0,0,0,0,25,25
+11B397324,"Sawai Man Singh Medical College,Jaipur",15,<20,Female,Non Cancerous,C2,Benign,Benign,1,1,0,0,21,0,0,0,21
+11B452024,"Sawai Man Singh Medical College,Jaipur",37,30-39,Female,Non Cancerous,C2,Benign,Benign,1,0,1,0,1,0,0,0,1
+11B474025,"Sawai Man Singh Medical College,Jaipur",74,70-79,Female,Cancerous,C5,Malignant,Mucinous Carcinoma,1,0,1,0,0,0,0,21,21
+11B509024,"Sawai Man Singh Medical College,Jaipur",16,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,20,0,0,0,20
+11B529024,"Sawai Man Singh Medical College,Jaipur",90,80+,Female,Cancerous,C5,Malignant,Malignant,1,0,1,0,0,0,0,23,23
+11B566524,"Sawai Man Singh Medical College,Jaipur",28,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,14,0,0,0,14
+11B566824,"Sawai Man Singh Medical College,Jaipur",28,20-29,Female,Non Cancerous,C2,Benign,Benign,1,1,0,0,2,0,0,0,2
+11B612124,"Sawai Man Singh Medical College,Jaipur",46,40-49,Female,Cancerous,C4,Suspicious for malignancy,Suspicious for Malignancy,1,0,1,0,0,1,26,0,27
+11B630024,"Sawai Man Singh Medical College,Jaipur",57,50-59,Female,Cancerous,C5,Malignant,Malignant,1,0,1,0,0,0,0,13,13
+11B649624,"Sawai Man Singh Medical College,Jaipur",18,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,2,0,0,0,2
+11B665025,"Sawai Man Singh Medical College,Jaipur",65,60-69,Female,Non Cancerous,C2,Benign,Benign Cyst,2,1,1,0,0,0,0,0,0
+11B671124,"Sawai Man Singh Medical College,Jaipur",45,40-49,Female,Cancerous,C4,Suspicious for malignancy,Suspicious for Malignancy,1,1,0,0,0,0,13,2,15
+11B687624,"Sawai Man Singh Medical College,Jaipur",34,30-39,Female,Cancerous,C5,Malignant,Malignancy,1,0,1,0,0,0,0,20,20
+11B750824,"Sawai Man Singh Medical College,Jaipur",18,<20,Female,Non Cancerous,C2,Benign,Benign,1,1,0,0,19,5,0,0,24
+11B767324,"Sawai Man Singh Medical College,Jaipur",69,60-69,Female,Cancerous,C5,Malignant,Malignan,1,0,1,0,0,0,0,17,17
+11B773124,"Sawai Man Singh Medical College,Jaipur",55,50-59,Female,Cancerous,C5,Malignant,Duct Carcinoma,2,1,1,0,0,0,3,40,43
+11B791424,"Sawai Man Singh Medical College,Jaipur",33,30-39,Female,Non Cancerous,C2,Benign,Benign,1,0,1,0,0,0,0,0,0
+11B794024,"Sawai Man Singh Medical College,Jaipur",47,40-49,Female,Non Cancerous,C2,Benign,Benign,1,1,0,0,3,0,0,0,3
+11B830724,"Sawai Man Singh Medical College,Jaipur",44,40-49,Female,Cancerous,C5,Malignant,Duct Carcinoma,1,0,1,0,0,0,5,31,36
+11B877124,"Sawai Man Singh Medical College,Jaipur",29,20-29,Female,Cancerous,C4,Suspicious for malignancy,Suspicious for Malignancy,1,0,1,0,0,0,15,2,17
+11B941424,"Sawai Man Singh Medical College,Jaipur",25,20-29,Female,Non Cancerous,C3,Atypical,Atypical,2,1,1,0,0,6,1,0,7
+11B974324,"Sawai Man Singh Medical College,Jaipur",32,30-39,Female,Non Cancerous,C2,Benign,Benign,1,0,1,0,8,1,0,0,9
+11B990324,"Sawai Man Singh Medical College,Jaipur",31,30-39,Female,Non Cancerous,C2,Benign,Acute Inflammatory Lesion,1,0,1,0,1,0,0,0,1
+11B993424,"Sawai Man Singh Medical College,Jaipur",39,30-39,Female,Non Cancerous,C2,Benign,Benign,1,0,1,0,0,0,0,0,0
+12B642124,"Lokmanya Tilak MMC, Mumbai",17,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,16,1,0,0,17
+15B011525,"NEIGRIHMS, Meghalaya",20,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,36,0,0,0,36
+15B013325,"NEIGRIHMS, Meghalaya",32,30-39,Female,Non Cancerous,C2,Benign,Fibrocystic Disease,2,1,1,0,30,0,0,0,30
+15B090525,"NEIGRIHMS, Meghalaya",26,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,3,2,1,0,38,13,0,0,51
+15B090925,"NEIGRIHMS, Meghalaya",21,20-29,Female,Non Cancerous,C2,Benign,Benign Proliferative Breast Disease without Atypia,4,1,3,1,16,2,0,0,19
+15B092025,"NEIGRIHMS, Meghalaya",54,50-59,Female,Non Cancerous,C1,Insufficient/Inadequate,Fat Necrosis,4,2,2,1,0,0,0,0,1
+15B095825,"NEIGRIHMS, Meghalaya",21,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,3,2,1,0,55,3,0,0,58
+23B009625,"All India Institute of Medical Sciences, Raebareli",17,<20,Female,Non Cancerous,C3,Atypical,"""Proliferative Breast Disease with Atypia""",1,0,1,1,0,0,0,0,1
+23B010925,"All India Institute of Medical Sciences, Raebareli",22,20-29,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,0,1,0,0,1
+23B011225,"All India Institute of Medical Sciences, Raebareli",18,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,14,0,0,0,14
+23B011725,"All India Institute of Medical Sciences, Raebareli",35,30-39,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,3,0,0,0,3
+23B168425,"All India Institute of Medical Sciences, Raebareli",17,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,18,0,0,0,18
+23B168725,"All India Institute of Medical Sciences, Raebareli",40,40-49,Female,Cancerous,C5,Malignant,Invasive Ductal Carsinoma,1,0,1,0,0,0,0,21,21
+23B169325,"All India Institute of Medical Sciences, Raebareli",18,<20,Female,Non Cancerous,C2,Benign,Fibroadenoma,1,0,1,0,21,0,0,0,21
+23B170125,"All India Institute of Medical Sciences, Raebareli",60,60-69,Female,Non Cancerous,C2,Benign,Abscess,1,0,1,0,0,0,0,0,0
+25B003725,"Government Medical College, Vizianagaram (GMCV)",51,50-59,Female,Cancerous,C5,Malignant,Duct cell carcinoma,2,1,1,0,0,0,0,44,44
+25B012525,"Government Medical College, Vizianagaram (GMCV)",66,60-69,Female,Cancerous,C5,Malignant,Duct cell carcinoma,1,1,0,0,0,0,0,25,25
+25B013825,"Government Medical College, Vizianagaram (GMCV)",39,30-39,Female,Cancerous,C5,Malignant,Duct cell carcinoma,2,2,0,0,0,0,0,46,46
+25B023625,"Government Medical College, Vizianagaram (GMCV)",73,70-79,Female,Cancerous,C5,Malignant,Duct cell carcinoma,3,2,1,0,0,0,0,60,60
+25B027025,"Government Medical College, Vizianagaram (GMCV)",52,50-59,Female,Cancerous,C5,Malignant,Duct cell carcinoma,1,1,0,0,0,4,0,0,4
+25B034825,"Government Medical College, Vizianagaram (GMCV)",55,50-59,Female,Cancerous,C5,Malignant,Duct cell carcinoma,2,1,1,0,0,0,0,36,36
+32B000825,"Dr. Balasaheb Vikhe Patil Rural Medical College, Loni",81,80+,Female,Cancerous,C5,Malignant,Suggestive of left breast ductal carcinoma,4,2,2,0,0,0,0,94,94
+32B001125,"Dr. Balasaheb Vikhe Patil Rural Medical College, Loni",41,40-49,Female,Non Cancerous,C2,Benign,Fibroadenoma,4,2,2,1,59,2,0,0,62
+32B009225,"Dr. Balasaheb Vikhe Patil Rural Medical College, Loni",47,40-49,Female,Cancerous,C5,Malignant,Invasive ductal Carcinoma,1,1,0,0,0,0,1,1,2
+32B010025,"Dr. Balasaheb Vikhe Patil Rural Medical College, Loni",43,40-49,Female,Non Cancerous,C2,Benign,Abccess,3,2,1,0,0,0,0,0,0
+32B015225,"Dr. Balasaheb Vikhe Patil Rural Medical College, Loni",37,30-39,Female,Non Cancerous,C2,Benign,Fibroadenoma,2,1,1,0,56,0,0,0,56
+32B016525,"Dr. Balasaheb Vikhe Patil Rural Medical College, Loni",45,40-49,Female,Cancerous,C5,Malignant,Infilating Ductal Carcinoma,4,2,2,0,0,0,0,68,68
+33B010325,"Amrita Hospital, Kochi",56,50-59,Female,Cancerous,C4,Suspicious for malignancy,Carcinoma Breast,1,1,0,0,0,0,5,0,5
+33B099625,"Amrita Hospital, Kochi",75,70-79,Female,Cancerous,C5,Malignant,Carcinoma Breast,1,1,0,0,0,0,28,14,42
+33B126025,"Amrita Hospital, Kochi",58,50-59,Female,Cancerous,C5,Malignant,Carcinoma breast,2,2,0,0,0,0,0,57,57
+33B224225,"Amrita Hospital, Kochi",60,60-69,Female,Cancerous,C5,Malignant,Carcinoma breast,1,1,0,0,0,0,0,21,21
+33B466325,"Amrita Hospital, Kochi",45,40-49,Female,Cancerous,C5,Malignant,Carcinoma breast,2,2,0,0,0,0,3,60,63
+33B479725,"Amrita Hospital, Kochi",53,50-59,Female,Cancerous,C5,Malignant,Carcinoma Breast,1,1,0,0,0,0,0,27,27
+33B491425,"Amrita Hospital, Kochi",70,70-79,Female,Cancerous,C5,Malignant,Carcinoma breast,2,2,0,0,0,0,0,42,42
+34B018825,"Mandya Institute of Medical Sciences, Mandya",53,50-59,Female,Cancerous,C5,Malignant,Malignancy Carcinoma,2,1,1,0,0,0,0,43,43
+34B289225,"Mandya Institute of Medical Sciences, Mandya",60,60-69,Female,Cancerous,C5,Malignant,Infilating Ductal Carcinoma,3,2,1,0,0,0,0,48,48
+34B310225,"Mandya Institute of Medical Sciences, Mandya",65,60-69,Female,Cancerous,C5,Malignant,Infilating Ductal Carcinoma,2,1,1,0,0,3,0,10,13
+34B437725,"Mandya Institute of Medical Sciences, Mandya",45,40-49,Female,Cancerous,C5,Malignant,Infilating Ductal Carcinoma,3,2,1,0,0,1,0,20,21
+34B498725,"Mandya Institute of Medical Sciences, Mandya",40,40-49,Female,Cancerous,C5,Malignant,Malignancy Carcinoma,3,2,1,0,0,0,7,56,63
+34B645225,"Mandya Institute of Medical Sciences, Mandya",59,50-59,Female,Cancerous,C5,Malignant,Malignancy Carcinoma,2,1,1,0,0,0,0,42,42
+34B679325,"Mandya Institute of Medical Sciences, Mandya",45,40-49,Female,Cancerous,C5,Malignant,Malignancy Carcinoma,3,1,2,0,0,0,0,73,73
+34B950925,"Mandya Institute of Medical Sciences, Mandya",60,60-69,Female,Cancerous,C5,Malignant,Malignancy Carcinoma,3,1,2,0,0,0,0,62,62
+34B962325,"Mandya Institute of Medical Sciences, Mandya",70,70-79,Female,Cancerous,C5,Malignant,Infilating Ductal Carcinoma,3,1,2,0,0,0,0,34,34
+34B996825,"Mandya Institute of Medical Sciences, Mandya",70,70-79,Female,Cancerous,C5,Malignant,Malignancy Carcinoma,4,2,2,0,0,0,0,64,64
+37B016825,"Lokmanya Tilak MMC,Mumbai",65,60-69,Female,Cancerous,C5,Malignant,Malignant,1,1,0,0,0,0,5,3,8
+37B026125,"Lokmanya Tilak MMC,Mumbai",28,20-29,Female,Cancerous,C5,Malignant,Malignant,1,1,0,0,0,0,0,21,21
+37B470325,"Lokmanya Tilak MMC,Mumbai",38,30-39,Female,Cancerous,C5,Malignant,Malignant,1,1,0,0,0,1,4,22,27
+37B476025,"Lokmanya Tilak MMC,Mumbai",60,60-69,Female,Cancerous,C5,Malignant,Malignant,1,0,1,0,0,0,0,28,28

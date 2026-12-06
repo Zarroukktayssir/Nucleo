@@ -1,0 +1,31 @@
+colonne,libelle,moyenne,ecart_type,min,max,moyenne_benin,moyenne_malin,ecart_standardise
+rayon_moy,Rayon (moyenne),14.12729,3.52405,6.981,28.11,12.14652,17.46283,2.05114
+texture_moy,Texture (moyenne),19.28965,4.30104,9.71,39.28,17.91476,21.60491,0.94892
+perimetre_moy,Périmètre (moyenne),91.96903,24.29898,43.79,188.5,78.07541,115.36538,2.123
+aire_moy,Aire (moyenne),654.8891,351.91413,143.5,2501.0,462.7902,978.37642,1.8616
+lissage_moy,Lissage (moyenne),0.09636,0.01406,0.05263,0.1634,0.09248,0.1029,0.79952
+compacite_moy,Compacité (moyenne),0.10434,0.05281,0.01938,0.3454,0.08008,0.14519,1.44607
+concavite_moy,Concavité (moyenne),0.0888,0.07972,0.0,0.4268,0.04606,0.16077,1.87144
+points_concaves_moy,Points concaves (moyenne),0.04892,0.0388,0.0,0.2012,0.02572,0.08799,2.32508
+symetrie_moy,Symétrie (moyenne),0.18116,0.02741,0.106,0.304,0.17419,0.19291,0.71297
+dimension_fractale_moy,Dimension fractale (moyenne),0.0628,0.00706,0.04996,0.09744,0.06287,0.06268,-0.02611
+rayon_es,Rayon (erreur standard),0.40517,0.27731,0.1115,2.873,0.28408,0.60908,1.26639
+texture_es,Texture (erreur standard),1.21685,0.55165,0.3602,4.885,1.22038,1.21091,-0.01757
+perimetre_es,Périmètre (erreur standard),2.86606,2.02185,0.757,21.98,2.00032,4.32393,1.22532
+aire_es,Aire (erreur standard),40.33708,45.49101,6.802,542.2,21.13515,72.67241,1.17576
+lissage_es,Lissage (erreur standard),0.00704,0.003,0.00171,0.03113,0.0072,0.00678,-0.13969
+compacite_es,Compacité (erreur standard),0.02548,0.01791,0.00225,0.1354,0.02144,0.03228,0.62319
+concavite_es,Concavité (erreur standard),0.03189,0.03019,0.0,0.396,0.026,0.04182,0.56847
+points_concaves_es,Points concaves (erreur standard),0.0118,0.00617,0.0,0.05279,0.00986,0.01506,0.92679
+symetrie_es,Symétrie (erreur standard),0.02054,0.00827,0.00788,0.07895,0.02058,0.02047,-0.01285
+dimension_fractale_es,Dimension fractale (erreur standard),0.00379,0.00265,0.00089,0.02984,0.00364,0.00406,0.16853
+rayon_pire,Rayon (pire valeur),16.26919,4.83324,7.93,36.04,13.3798,21.13481,2.32376
+texture_pire,Texture (pire valeur),25.67722,6.14626,12.02,49.54,23.51507,29.31821,1.06198
+perimetre_pire,Périmètre (pire valeur),107.26121,33.60254,50.41,251.2,87.00594,141.37033,2.37187
+aire_pire,Aire (pire valeur),880.58313,569.35699,185.2,4254.0,558.89944,1422.28632,1.96955
+lissage_pire,Lissage (pire valeur),0.13237,0.02283,0.07117,0.2226,0.12496,0.14485,0.94865
+compacite_pire,Compacité (pire valeur),0.25427,0.15734,0.02729,1.058,0.18267,0.37482,1.40283
+concavite_pire,Concavité (pire valeur),0.27219,0.20862,0.0,1.252,0.16624,0.45061,1.75269
+points_concaves_pire,Points concaves (pire valeur),0.11461,0.06573,0.0,0.291,0.07444,0.18224,2.60448
+symetrie_pire,Symétrie (pire valeur),0.29008,0.06187,0.1565,0.6638,0.27025,0.32347,0.8797
+dimension_fractale_pire,Dimension fractale (pire valeur),0.08395,0.01806,0.05504,0.2075,0.07944,0.09153,0.66791
